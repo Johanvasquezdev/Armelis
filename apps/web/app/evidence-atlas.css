@@ -329,3 +329,161 @@ body { background: var(--void); color: var(--ink); font-family: 'IBM Plex Sans',
   .armelis-site .path-connector { height:12px; margin-left:26px; }
   .armelis-site .fix-callout { margin-top:14px; padding:12px; }
 }
+/* Evidence sheet refinement: the report is the signature, not simulated chrome. */
+.armelis-site[data-theme="cold"] {
+  --void:#101d22; --navy:#152a30; --panel:#1c3940; --line:#36565d; --line-bright:#54808b;
+  --ink:#f0fbf9; --muted:#bed6d6; --dim:#a0bdc0; --cyan:#5de2e3; --blue:#5de2e3;
+  --paper:#d9eceb; --paper-ink:#122d30; --paper-muted:#31595c; --paper-rule:#8aacad;
+  --paper-emphasis:#94d9d5; --paper-accent:#074d55;
+}
+.armelis-site[data-theme="warm"] {
+  --void:#1e1812; --navy:#2b2118; --panel:#3b2d1e; --line:#574333; --line-bright:#89704e;
+  --ink:#fff3df; --muted:#e0cbb2; --dim:#c8a98b; --cyan:#ffc76d; --blue:#ffc76d;
+  --paper:#f5e4c0; --paper-ink:#3b2817; --paper-muted:#69492a; --paper-rule:#d0ad76;
+  --paper-emphasis:#efbc66; --paper-accent:#59320c;
+}
+.armelis-site .site-header { grid-template-rows:64px auto; border-bottom:0; }
+.armelis-site .site-header nav { border-top:0; padding:9px 0 13px; justify-content:flex-start; gap:clamp(18px,3.2vw,45px); border-bottom:1px solid var(--line); }
+.armelis-site .site-header nav a:first-child { color:var(--ink)!important; font-weight:650; }
+.armelis-site .site-header nav a:hover { color:var(--cyan)!important; }
+.armelis-site .web-theme-control,.armelis-site .web-lang-control { border-color:transparent; background:transparent; }
+.armelis-site .web-theme-btn.active,.armelis-site .web-lang-btn.active { box-shadow:none; background:var(--panel); }
+.armelis-site .site-header-actions .cs-button { background:transparent; color:var(--ink); border:1px solid var(--line-bright); }
+.armelis-site .site-header-actions .cs-button:hover { background:var(--panel);border-color:var(--cyan); }
+.armelis-site .hero { gap:clamp(36px,6.2vw,92px); grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; }
+.armelis-site .hero-copy { display:flex; flex-direction:column; align-items:flex-start; }
+.armelis-site .hero h1 { font-size:clamp(42px,4.9vw,76px); line-height:1.035; letter-spacing:-.04em; font-weight:500; }
+.armelis-site .hero h1 em { color:var(--cyan); font-weight:700; }
+.armelis-site .hero .eyebrow { order:-1; color:var(--dim); font:500 12px/1.5 'IBM Plex Sans',Arial,sans-serif; letter-spacing:.06em; margin:0 0 22px; }
+.armelis-site .hero-lede { max-width:55ch; margin-top:24px; }
+.armelis-site .hero-actions { flex-wrap:wrap; margin-top:30px; }
+.armelis-site .hero-actions .cs-button { padding:13px 20px; min-height:48px; border-radius:4px; }
+.armelis-site .hero-actions .cs-button-ghost { border-color:var(--line-bright); }
+.armelis-site .hero-actions .text-link { text-decoration-color:var(--line-bright); }
+.armelis-site .hero-proof { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:22px; font-family:'IBM Plex Sans',Arial,sans-serif; }
+.armelis-site .hero-proof span { display:block; color:var(--muted); font-weight:400; }
+.armelis-site .hero-proof span:first-child { color:var(--ink);font-weight:600; }
+.armelis-site .hero-visual { margin:0; background:var(--paper); color:var(--paper-ink); border:0; border-radius:3px; padding:clamp(20px,2.5vw,35px); gap:17px 12px; align-self:center; align-items:start; }
+.armelis-site .hero-visual::before,.armelis-site .hero-visual::after { display:none; content:none; }
+.armelis-site .scan-console { display:block; background:transparent; border:0; box-shadow:none; border-radius:0; }
+.armelis-site .console-top { background:none; padding:0 0 13px; color:var(--paper-muted); border-bottom:1px solid var(--paper-rule); font:500 11px/1.5 'IBM Plex Sans',Arial,sans-serif; text-transform:uppercase; letter-spacing:.07em; }
+.armelis-site .console-top b { color:var(--paper-accent); font:600 11px/1.5 'IBM Plex Sans',Arial,sans-serif; letter-spacing:0; }
+.armelis-site .console-body { padding:19px 0 0; }
+.armelis-site .console-repo { margin:0; padding:0 0 12px; border:0; align-items:end; }
+.armelis-site .console-repo strong { font:700 clamp(25px,2.8vw,38px)/1 'Gilroy','IBM Plex Sans',sans-serif; letter-spacing:-.03em; color:var(--paper-ink); }
+.armelis-site .console-repo small { color:var(--paper-muted); margin-top:7px; font-size:13px; }
+.armelis-site .console-repo>span { color:var(--paper-accent); font:bold 11px/1.4 'IBM Plex Sans',Arial,sans-serif; }
+.armelis-site .console-label { margin:19px 0 8px; color:var(--paper-muted); font:600 11px/1.5 'IBM Plex Sans',Arial,sans-serif; letter-spacing:.055em; }
+.armelis-site .path-flow { display:grid; padding:0; gap:0; border-top:1px solid var(--paper-rule); }
+.armelis-site .path-segment { display:block; }
+.armelis-site .path-node { display:grid; grid-template-columns:42px 1fr; min-height:unset; column-gap:12px; align-items:start; padding:15px 12px; border:0; border-radius:0; background:transparent; border-bottom:1px solid var(--paper-rule); color:var(--paper-ink); }
+.armelis-site .path-node span { color:var(--paper-muted); font:600 22px/1 'Gilroy','IBM Plex Sans',Arial,sans-serif; font-variant-numeric:tabular-nums; grid-row:1/3; align-self:center; }
+.armelis-site .path-node strong { color:var(--paper-ink); font-size:16px; font-weight:650; }
+.armelis-site .path-node small { color:var(--paper-muted); line-height:1.4; font-size:12px; }
+.armelis-site .path-node.node-2 { background:var(--paper-emphasis); border-color:var(--paper-rule); }
+.armelis-site .path-node.node-2 span,.armelis-site .path-node.node-2 strong { color:var(--paper-accent); }
+.armelis-site .fix-callout { border:0; border-radius:0; background:transparent; margin:20px 0 0; padding:0; }
+.armelis-site .fix-callout>div { width:100%; }
+.armelis-site .fix-callout span { color:var(--paper-accent); font:650 11px/1.5 'IBM Plex Sans',sans-serif; text-transform:uppercase; letter-spacing:.04em; }
+.armelis-site .fix-callout strong { color:var(--paper-ink); font-size:16px; margin:5px 0 0; }
+.armelis-site .fix-callout p { color:var(--paper-muted); font-size:13px; margin-top:5px; }
+.armelis-site .visual-caption { padding-top:12px; border-top:1px solid var(--paper-rule); color:var(--paper-muted); font:500 10px/1.4 'IBM Plex Sans',sans-serif; }
+.armelis-site .eyebrow { font:500 12px/1.5 'IBM Plex Sans',sans-serif; letter-spacing:.035em; color:var(--dim); }
+.armelis-site .eyebrow svg,.armelis-site .eyebrow-rule { display:none; }
+.armelis-site .section { border-top:0; }
+.armelis-site .section-intro h2 em,.armelis-site .section-intro h2 strong,.armelis-site .showcase-header h2 em { color:inherit; font-weight:650; }
+.armelis-site .story-section { padding-top:74px; }
+.armelis-site .steps { gap:clamp(20px,4vw,68px); margin-top:42px; }
+.armelis-site .steps article,.armelis-site .steps article+article { border:0; padding:0; }
+.armelis-site .steps article>span { font:500 13px/1.4 var(--mono); color:var(--dim); }
+.armelis-site .steps article h3 { margin-top:14px; font-size:25px; }
+.armelis-site .steps article p,.armelis-site .feature-grid p { max-width:42ch; }
+.armelis-site .vibecoding-section { background:var(--navy); border:0; }
+.armelis-site .vibecoding-card { border-color:var(--line)!important; background:transparent!important; }
+.armelis-site .vibecoding-card h3 { font-weight:650; }
+.armelis-site .vibecoding-badge { font-family:'IBM Plex Sans',sans-serif; }
+.armelis-site .vibecoding-prompt-box,.armelis-site .docs-panel,.armelis-site .install-card { border-radius:3px!important; }
+.armelis-site .showcase-section { background:var(--void); border:0; }
+.armelis-site .showcase-mode-switcher,.armelis-site .docs-tabs-nav,.armelis-site .install-tab-bar,.armelis-site .install-subtab-bar { border-color:transparent; border-radius:0; background:transparent; }
+.armelis-site .showcase-mode-btn,.armelis-site .docs-tab-btn,.armelis-site .install-tab-btn,.armelis-site .install-subtab-btn { box-shadow:none; border-radius:3px; }
+.armelis-site .showcase-mode-btn.active,.armelis-site .docs-tab-btn.active,.armelis-site .install-tab-btn.active,.armelis-site .install-subtab-btn.active { box-shadow:none; background:var(--panel); color:var(--ink); }
+.armelis-site .media-window,.armelis-site .media-window-bar,.armelis-site .video-chapters-track { border-radius:3px; }
+.armelis-site .video-stage,.armelis-site .video-sim-backdrop,.armelis-site .video-controls-bar { background:var(--navy); }
+.armelis-site .video-play-btn,.armelis-site .video-play-btn:hover { box-shadow:none!important; background:var(--cyan); }
+.armelis-site .video-chapter-btn.active { box-shadow:none; border-bottom:2px solid var(--cyan); }
+.armelis-site .gallery-grid { gap:28px 22px; }
+.armelis-site .gallery-card { border:0; background:transparent; border-radius:0; }
+.armelis-site .gallery-card:hover { transform:none; }
+.armelis-site .gallery-media-thumb { border-radius:3px; border:1px solid var(--line); }
+.armelis-site .gallery-info { padding:14px 0 0; }
+.armelis-site .comparison { grid-template-columns:1fr 1fr; gap:12px; align-items:stretch; }
+.armelis-site .signal-column { border:0; border-radius:3px; background:var(--navy); }
+.armelis-site .signal-column.resolved { background:var(--panel); }
+.armelis-site .signal-column p { padding:8px 0; border:0; margin:0; }
+.armelis-site .resolved-row>span { border-radius:3px;background:transparent;color:var(--green); }
+.armelis-site .risk-direction { letter-spacing:0; }
+.armelis-site .feature-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 60px; border:0; }
+.armelis-site .feature-grid article,.armelis-site .feature-grid article:nth-child(even) { border:0; border-top:1px solid var(--line); padding:22px 0 30px; }
+.armelis-site .platform-grid { gap:34px; }
+.armelis-site .platform-card { background:transparent!important; border:0!important; border-radius:0; padding:0; }
+.armelis-site .platform-card+.platform-card { padding-left:34px; border-left:1px solid var(--line)!important; }
+.armelis-site .platform-top { color:var(--dim); }
+.armelis-site .platform-badge,.armelis-site .media-window-badge,.armelis-site .gallery-badge,.armelis-site .installer-badge-tag { background:transparent!important; border:0!important; color:var(--muted)!important; }
+.armelis-site .gallery-badge { background:var(--void)!important; color:var(--ink)!important; }
+.armelis-site .platform-features li { padding-left:0; }
+.armelis-site .platform-features li i { display:none; }
+.armelis-site .platform-preview-terminal { background:var(--navy); border:0; border-radius:3px; }
+.armelis-site .platform-trace { display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; align-items:start; margin-bottom:9px; }
+.armelis-site .platform-trace>span { min-width:0; overflow-wrap:anywhere; }
+.armelis-site .docs-code-card,.armelis-site .install-code-box { border-radius:3px; box-shadow:none; }
+.armelis-site .docs-feature-icon,.armelis-site .installer-feat-icon { background:transparent!important; box-shadow:none!important; border:0!important; }
+.armelis-site .installer-showcase-box,.armelis-site .install-step { background:var(--navy); box-shadow:none; border-radius:3px; }
+.armelis-site .installer-showcase-box::before { content:none; display:none; }
+.armelis-site .installer-primary-btn,.armelis-site .installer-secondary-btn { box-shadow:none!important; }
+.armelis-site .installer-specs-pill { border:0; background:transparent; border-radius:0; gap:10px 18px; }
+.armelis-site .price-grid article,.armelis-site .price-grid article.price-featured { border:0; border-radius:3px; }
+.armelis-site .price-grid article.price-featured { background:var(--panel); }
+.armelis-console [style*="dashed"] { border-style:solid!important; }
+.armelis-console [style*="box-shadow"] { box-shadow:none!important; }
+@media(min-width:1025px) and (max-height:900px) {
+  .armelis-site .hero { padding:46px 0 48px; }
+  .armelis-site .hero h1 { font-size:clamp(44px,4.6vw,66px); }
+  .armelis-site .hero-visual { padding:24px; }
+  .armelis-site .path-node { padding:13px 11px; }
+}
+@media(max-width:1024px) {
+  .armelis-site .site-header { grid-template-rows:68px; border-bottom:1px solid var(--line); }
+  .armelis-site .hero { grid-template-columns:1fr 1fr; gap:28px; }
+  .armelis-site .hero h1 { font-size:clamp(36px,5vw,54px); }
+  .armelis-site .hero-visual { padding:19px; }
+  .armelis-site .console-repo strong { font-size:26px; }
+  .armelis-site .path-node { grid-template-columns:31px 1fr; padding:12px 8px; column-gap:8px; }
+  .armelis-site .path-node strong { font-size:14px; }
+  .armelis-site .platform-card+.platform-card { padding-left:20px; }
+}
+@media(max-width:760px) {
+  .armelis-site .hero { grid-template-columns:1fr; }
+  .armelis-site .hero h1 { font-size:clamp(38px,9vw,60px); }
+  .armelis-site .hero-visual { padding:20px; width:100%; }
+  .armelis-site .hero-proof { gap:8px 15px; }
+  .armelis-site .hero-actions { width:100%; }
+  .armelis-site .hero-actions .cs-button { padding:12px 10px; }
+  .armelis-site .story-section { padding-top:42px; }
+  .armelis-site .steps { grid-template-columns:1fr; gap:26px; }
+  .armelis-site .steps article,.armelis-site .steps article+article { padding:0; border:0; }
+  .armelis-site .comparison { grid-template-columns:1fr; }
+  .armelis-site .feature-grid { grid-template-columns:1fr; gap:0; }
+  .armelis-site .platform-card+.platform-card { padding:28px 0 0; border:0!important; border-top:1px solid var(--line)!important; }
+  .armelis-site .platform-grid { gap:34px; }
+  .armelis-site .visual-caption { font-size:10px; }
+}
+/* Final QA adjustments: unboxed pipeline, no caption ornament, accessible data labels. */
+.armelis-site .steps { border:0; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.armelis-site .steps article,.armelis-site .steps article+article,.armelis-site .steps article:nth-child(2) { background:transparent; border:0; }
+.armelis-site .steps article>span { color:var(--cyan); }
+.armelis-site .visual-caption { border:0; padding-top:2px; }
+.armelis-site .video-play-button,.armelis-site .video-play-overlay:hover .video-play-button { width:64px; height:46px; border-radius:4px; box-shadow:none!important; transform:none; background:var(--cyan); color:var(--accent-ink); }
+.armelis-site .platform-trace>span:nth-child(1) { color:#ff9999!important; }
+.armelis-site .platform-trace>span:nth-child(2) { color:#f6cd91!important; }
+.armelis-site .platform-trace>span:nth-child(3) { color:#8fdfb9!important; }
+@media(max-width:760px){.armelis-site .steps{grid-template-columns:1fr;}}

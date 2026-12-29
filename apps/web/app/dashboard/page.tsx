@@ -101,11 +101,11 @@ export default function DashboardPage() {
     if (!hasSevereExposure) {
       return {
         hasAttackPath: false,
-        title: 'HYPOTHESIZED PATH • NO HIGH/CRITICAL FINDINGS LOADED',
+        title: 'HYPOTHESIZED PATH; NO HIGH/CRITICAL FINDINGS LOADED',
         subtitle: 'Hypothesized (heuristic — not confirmed reachability). Empty or low-severity set; no AST-proven paths.',
         nodes: [
           {
-            stepLabel: 'BARRIER 1 • INGRESS',
+            stepLabel: 'BARRIER 1; INGRESS',
             source: 'Heuristic',
             color: '#10b981',
             title: 'Route Boundaries Enforced',
@@ -113,7 +113,7 @@ export default function DashboardPage() {
             finding: findings[0]
           },
           {
-            stepLabel: 'BARRIER 2 • DEPENDENCY GATE',
+            stepLabel: 'BARRIER 2; DEPENDENCY GATE',
             source: 'Trivy Engine',
             color: '#10b981',
             title: 'Zero Exploitable CVEs',
@@ -121,7 +121,7 @@ export default function DashboardPage() {
             finding: findings[1] || findings[0]
           },
           {
-            stepLabel: 'BARRIER 3 • SECRETS HYGIENE',
+            stepLabel: 'BARRIER 3; SECRETS HYGIENE',
             source: 'Heuristic',
             color: '#10b981',
             title: 'No high/critical secrets in loaded set',
@@ -129,7 +129,7 @@ export default function DashboardPage() {
             finding: findings[2] || findings[0]
           },
           {
-            stepLabel: 'BARRIER 4 • ARCHITECTURE',
+            stepLabel: 'BARRIER 4; ARCHITECTURE',
             source: 'Armelis Core',
             color: '#82d8e4',
             title: 'Air-Gapped Crown Jewels',
@@ -149,7 +149,7 @@ export default function DashboardPage() {
       subtitle: 'Hypothesized (heuristic — not confirmed reachability). Ordered from loaded findings; not AST-proven.',
       nodes: [
         {
-          stepLabel: 'STEP 1 • ENTRY POINT',
+          stepLabel: 'STEP 1; ENTRY POINT',
           source: entryCandidate.source,
           color: '#f97316',
           title: entryCandidate.title.length > 30 ? entryCandidate.title.slice(0, 30) + '...' : entryCandidate.title,
@@ -157,7 +157,7 @@ export default function DashboardPage() {
           finding: entryCandidate
         },
         {
-          stepLabel: 'STEP 2 • EXPLOITATION',
+          stepLabel: 'STEP 2; EXPLOITATION',
           source: vulnCandidate.source,
           color: vulnCandidate.severity === 'CRITICAL' ? '#ef4444' : '#f97316',
           title: vulnCandidate.title.length > 30 ? vulnCandidate.title.slice(0, 30) + '...' : vulnCandidate.title,
@@ -165,7 +165,7 @@ export default function DashboardPage() {
           finding: vulnCandidate
         },
         {
-          stepLabel: 'STEP 3 • LATERAL MOVE',
+          stepLabel: 'STEP 3; LATERAL MOVE',
           source: lateralCandidate.source,
           color: '#f97316',
           title: lateralCandidate.title.length > 30 ? lateralCandidate.title.slice(0, 30) + '...' : lateralCandidate.title,
@@ -173,7 +173,7 @@ export default function DashboardPage() {
           finding: lateralCandidate
         },
         {
-          stepLabel: 'STEP 4 • BLAST RADIUS',
+          stepLabel: 'STEP 4; BLAST RADIUS',
           source: 'Critical Sink',
           color: '#ef4444',
           title: 'Production Datastore & S3',
@@ -343,7 +343,7 @@ export default function DashboardPage() {
     const url = (targetUrl || repoInput).trim();
     if (!url) return;
 
-    // Absolute local path → optional /api/scan (secure defaults)
+    // Absolute local path to optional /api/scan (secure defaults)
     const looksLocal =
       /^[A-Za-z]:[\\/]/.test(url) ||
       url.startsWith('\\\\') ||
@@ -534,7 +534,7 @@ export default function DashboardPage() {
               border: '1px solid rgba(255, 255, 255, 0.08)'
             }}
           >
-            ← Home
+            Home
           </Link>
         </div>
       </header>
@@ -680,10 +680,6 @@ export default function DashboardPage() {
               ) : (
                 <>
                   <span>Analyze Repository</span>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
                 </>
               )}
             </button>
@@ -866,18 +862,14 @@ export default function DashboardPage() {
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
               </svg>
               <span>{activeRepo}</span>
-              <span style={{ fontSize: '10px' }}>↗</span>
             </a>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#8599a3' }}>
               <span>branch: <strong style={{ color: '#cbd5e1' }}>{activeBranch}</strong></span>
-              <span>•</span>
               <span>commit: <strong style={{ color: '#82d8e4' }}>{activeCommit}</strong></span>
-              <span>•</span>
               <span>language: <strong style={{ color: '#82d8e4' }}>{repoLang}</strong></span>
               {repoStars !== null && (
                 <>
-                  <span>•</span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                     <span>stars:</span>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -885,7 +877,6 @@ export default function DashboardPage() {
                   </span>
                 </>
               )}
-              <span>•</span>
               <span>scan duration: <strong style={{ color: '#cbd5e1' }}>{scanDuration}</strong></span>
             </div>
           </div>
@@ -937,7 +928,7 @@ export default function DashboardPage() {
                 Posture Score
               </span>
               <span style={{ fontSize: '13px', color: postureColor, fontWeight: 800, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
-                {postureScore} / 100 • {postureLabel}
+                {postureScore} / 100; {postureLabel}
               </span>
             </div>
             <div style={{ width: '100%', height: '6px', borderRadius: '999px', background: 'rgba(255, 255, 255, 0.08)', overflow: 'hidden', display: 'flex', gap: '2px' }}>
@@ -955,7 +946,7 @@ export default function DashboardPage() {
               {cleanBarWidth > 0 ? (
                 <>
                   <span style={{ color: '#10b981', fontWeight: 600 }}>0 Critical Exposure</span>
-                  <span style={{ color: '#82d8e4' }}>{lowCount} Low • {infoCount} Info</span>
+                  <span style={{ color: '#82d8e4' }}>{lowCount} Low; {infoCount} Info</span>
                 </>
               ) : (
                 <>
@@ -998,7 +989,7 @@ export default function DashboardPage() {
                   borderRadius: '10px',
                   background: '#0d172e',
                   border: node.isSink
-                    ? '1px dashed rgba(239, 68, 68, 0.35)'
+                    ? '1px solid rgba(239, 68, 68, 0.35)'
                     : !synthesizedPath.hasAttackPath
                     ? '1px solid rgba(16, 185, 129, 0.2)'
                     : '1px solid rgba(255, 255, 255, 0.08)',
@@ -1253,9 +1244,9 @@ export default function DashboardPage() {
                       {finding.file ? `${finding.file}${finding.line ? `:${finding.line}` : ''}` : 'Repository Target'}
                     </span>
                     {finding.package && (
-                      <span>• pkg: <strong style={{ color: '#cbd5e1' }}>{finding.package}</strong> ({finding.installed_version} → {finding.fixed_version})</span>
+                      <span>Package: <strong style={{ color: '#cbd5e1' }}>{finding.package}</strong> ({finding.installed_version} to {finding.fixed_version})</span>
                     )}
-                    <span>• Provider: <strong style={{ color: '#b1c1c8' }}>{finding.source}</strong></span>
+                    <span>Provider: <strong style={{ color: '#b1c1c8' }}>{finding.source}</strong></span>
                   </div>
                 </div>
               </div>
@@ -1299,7 +1290,7 @@ export default function DashboardPage() {
                   </span>
                 )}
 
-                <span style={{ color: '#82d8e4', fontSize: '13px', marginLeft: '4px' }}>Inspect →</span>
+                <span style={{ color: '#82d8e4', fontSize: '13px', marginLeft: '4px' }}>Inspect</span>
               </div>
             </article>
           ))}
@@ -1362,7 +1353,7 @@ export default function DashboardPage() {
                   <span style={{ color: '#8599a3', fontSize: '12px', fontFamily: 'monospace' }}>
                     {selectedFinding.id}
                   </span>
-                  <span style={{ fontSize: '12px', color: '#b1c1c8' }}>• Engine: {selectedFinding.source}</span>
+                  <span style={{ fontSize: '12px', color: '#b1c1c8' }}>Engine: {selectedFinding.source}</span>
                 </div>
                 <h2 id="inspector-modal-title" style={{ margin: 0, fontSize: '20px', fontWeight: 700 }}>
                   {selectedFinding.title}
@@ -1513,7 +1504,7 @@ export default function DashboardPage() {
                         rel="noreferrer"
                         style={{ display: 'inline-block', marginTop: '6px', color: '#82d8e4', fontSize: '12px' }}
                       >
-                        Open in MITRE Matrix ↗
+                        Open in MITRE Matrix
                       </a>
                     )}
                   </div>

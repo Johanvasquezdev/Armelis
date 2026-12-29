@@ -293,7 +293,7 @@ export interface I18nContent {
 export const translations: Record<Language, I18nContent> = {
   en: {
     nav: {
-      liveConsole: 'Live Console ↗',
+      liveConsole: 'Live Console',
       showcase: 'Demo & Videos',
       platforms: 'CLI & Desktop',
       howItWorks: 'How it works',
@@ -321,7 +321,7 @@ export const translations: Record<Language, I18nContent> = {
       taintedInput: 'Tainted Input',
       taintedInputSub: 'HTTP POST /api/v1/auth/callback',
       chokePoint: 'Choke Point',
-      chokePointSub: 'CVE-2025-4128 • jsonwebtoken',
+      chokePointSub: 'CVE-2025-4128; jsonwebtoken',
       exfilSink: 'Exfiltration Sink',
       exfilSinkSub: 'PostgreSQL Prod Pool',
       remediationPr: 'Remediation PR',
@@ -344,7 +344,7 @@ export const translations: Record<Language, I18nContent> = {
       step3Desc: 'Emits normalized CEF & Elastic ECS alerts directly into Splunk, Microsoft Sentinel, or blocks breaking PRs in GitHub Actions.'
     },
     showcase: {
-      eyebrow: 'PRODUCT SHOWCASE • SYSTEM DEMOS',
+      eyebrow: 'PRODUCT SHOWCASE; SYSTEM DEMOS',
       title: 'See Armelis In Action',
       tabVideo: 'Interactive Video Tour',
       tabPhotos: 'HD Screenshots & Captures',
@@ -353,7 +353,7 @@ export const translations: Record<Language, I18nContent> = {
       play: 'Play',
       mute: 'Mute',
       unmute: 'Unmute',
-      clickToZoom: 'Click image to inspect high-resolution architecture specs ↗',
+      clickToZoom: 'Click image to inspect high-resolution architecture specs',
       videoChapters: [
         {
           title: '01 Graph Synthesis',
@@ -381,7 +381,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'Multi-tier Attack Graph Topology',
           subtitle: 'Visualizing reachability from public HTTP endpoints down to deep database sinks.',
           badge: 'GRAPH ENGINE',
-          specs: 'SVG Canvas • D3 Force Simulation • Sub-second rendering',
+          specs: 'SVG Canvas; D3 Force Simulation; Sub-second rendering',
           desc: 'Eliminates flat vulnerability spreadsheets. Armelis renders every dependency and tainted code sink in an interactive directional acyclic graph (DAG), highlighting the critical choke point that breaks the entire attack chain.',
           details: [
             'Dynamic path highlighting with visual pulse animations',
@@ -393,7 +393,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'Deep Dependency AST & CVE Reachability',
           subtitle: 'Correlating OSV.dev and GitHub advisories with actual call-tree execution paths.',
           badge: 'AST ANALYZER',
-          specs: 'Babel / SWC Parser • Call-graph tracing • Offline cache',
+          specs: 'Babel / SWC Parser; Call-graph tracing; Offline cache',
           desc: 'Standard scanners trigger on vulnerable packages even if their vulnerable functions are never called. Armelis traces AST call trees to verify whether your application code actually invokes the vulnerable symbol.',
           details: [
             'Zero false positives for dormant or unused transitive dependencies',
@@ -405,7 +405,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'Enterprise SIEM Telemetry Bridge',
           subtitle: 'Streaming CEF, Elastic ECS, and RFC 5424 Syslog events straight to your SOC.',
           badge: 'SIEM STREAMER',
-          specs: 'CEF v0.1 • Elastic ECS 8.x • RFC 5424 Syslog UDP/TCP',
+          specs: 'CEF v0.1; Elastic ECS 8.x; RFC 5424 Syslog UDP/TCP',
           desc: 'Armelis acts as an edge security sensor, formatting every detected attack path into industry-standard event payloads ready for ingest by Splunk, Microsoft Sentinel, Datadog, or Elasticsearch.',
           details: [
             'One-click clipboard export for quick incident response triage',
@@ -417,7 +417,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'Automated Remediation & Code Diffs',
           subtitle: 'Generating deterministic code patches and 1-click AI prompts for fast fixes.',
           badge: 'REMEDIATION',
-          specs: 'Unified Diff • AST patch generator • Copilot / Cursor prompt',
+          specs: 'Unified Diff; AST patch generator; Copilot / Cursor prompt',
           desc: 'Fix vulnerabilities in seconds rather than days. Armelis generates exact before-and-after code diffs and pre-formatted AI prompts you can drop directly into Cursor, GitHub Copilot, or Claude.',
           details: [
             'Syntax-highlighted diffs showing unsafe vs sanitized implementations',
@@ -474,13 +474,13 @@ export const translations: Record<Language, I18nContent> = {
       eyebrow: 'THE AI & VIBECODING SECURITY BLINDSPOT',
       title: 'Nobody knows what AI just wrote. Armelis proves whether it can be breached.',
       subtitle: 'When developers vibecode applications at lightning speed using Cursor, GitHub Copilot, and Claude Code, security becomes an invisible gamble. Traditional scanners scream at 800 unexploitable lines, while real injection paths slip into production. Armelis brings deterministic reachability defense to AI workflows.',
-      card1Badge: '01 • THE VIBECODING REALITY',
+      card1Badge: '01; THE VIBECODING REALITY',
       card1Title: '100x Output, 0x Line-by-Line Review',
       card1Desc: 'AI models assemble full-stack apps in minutes, silently hallucinating outdated dependencies, omitting session authorization checks, and connecting untrusted parameters straight to database sinks.',
-      card2Badge: '02 • THE SCANNER DILEMMA',
+      card2Badge: '02; THE SCANNER DILEMMA',
       card2Title: 'Legacy Scanners Kill the Flow',
       card2Desc: 'Throwing 600 static CVE alerts at a vibecoder causes instant alert blindness. Developers dismiss the noise and push vulnerable code to production anyway.',
-      card3Badge: '03 • THE ARMELIS HARNESS',
+      card3Badge: '03; THE ARMELIS HARNESS',
       card3Title: 'Deterministic AST Reachability',
       card3Desc: "Armelis traces the live execution tree from public ingress to sink. If the vulnerability can't be reached, it stays silent. If it can, it isolates the exact choke point and hands you a 1-click prompt to paste back to your AI to fix it in seconds.",
       promptTitle: '1-Click AI Remediation Prompt',
@@ -489,7 +489,7 @@ export const translations: Record<Language, I18nContent> = {
 - Upgrade jsonwebtoken from 8.5.1 to ^9.0.2 (CVE-2025-4128)
 - Enforce explicit algorithms: ['RS256'] in jwt.verify()
 - Verify req.user.tenantId matches order.tenantId before DB query execution`,
-      ctaConsole: 'Test an AI-Generated Repo in Live Console →'
+      ctaConsole: 'Test an AI-Generated Repo in Live Console'
     },
     docs: {
       eyebrow: 'TECHNICAL DOCUMENTATION',
@@ -510,13 +510,13 @@ export const translations: Record<Language, I18nContent> = {
       copySnippet: 'Copy snippet'
     },
     platforms: {
-      eyebrow: 'TWO MODALITIES • ONE DEFENSE MATRIX',
+      eyebrow: 'TWO MODALITIES; ONE DEFENSE MATRIX',
       title: 'Run anywhere. From terminal to desktop.',
       title1: 'Armelis CLI &',
       title2: 'Desktop Command.',
       lead: 'Automate high-speed choke-point verification in headless CI/CD pipelines, or command an interactive visual attack-path HUD on your local workstation.',
       cliBadge: '⚡ HEADLESS & CI/CD NATIVE',
-      cliMeta: 'v0.1.0 • Node / Rust',
+      cliMeta: 'v0.1.0; Node / Rust',
       cliTitle: 'Armelis CLI',
       cliDesc: 'Deterministic, terminal-first attack-path intelligence designed for developers, automated GitHub Actions, Docker builds, and SecOps triage.',
       cliFeat1Title: '3D Block Shadow Typography',
@@ -529,7 +529,7 @@ export const translations: Record<Language, I18nContent> = {
       cliFeat4Desc: 'Emits formatted events to Splunk, Elasticsearch, QRadar, and Wazuh in CEF, ECS, and Syslog RFC 5424.',
       cliFeat5Title: 'Dual Visual Modes',
       cliFeat5Desc: 'Toggle between --cold (Cold analytical mode) and --warm (Warm protective armor).',
-      cliPreviewScanners: '● Scanners: vuln, misconfig, secret, license',
+      cliPreviewScanners: 'Scanners: vuln, misconfig, secret, license',
       cliPreviewStatus: '✔ Analysis Complete: 0 critical choke points active',
       cliBtnPowershell: 'Install via PowerShell',
       cliBtnCmd: 'Command Prompt (CMD)',
@@ -655,7 +655,7 @@ export const translations: Record<Language, I18nContent> = {
       copied: 'Copied! ✓'
     },
     footer: {
-      tagline: 'ARMELIS • APPLICATION SECURITY INTELLIGENCE',
+      tagline: 'ARMELIS; APPLICATION SECURITY INTELLIGENCE',
       privacy: 'Privacy Policy',
       terms: 'Terms of Use',
       license: 'MIT License',
@@ -668,7 +668,7 @@ export const translations: Record<Language, I18nContent> = {
   },
   es: {
     nav: {
-      liveConsole: 'Consola en Vivo ↗',
+      liveConsole: 'Consola en Vivo',
       showcase: 'Demos y Videos',
       platforms: 'CLI y Escritorio',
       howItWorks: 'Cómo funciona',
@@ -696,7 +696,7 @@ export const translations: Record<Language, I18nContent> = {
       taintedInput: 'Entrada Contaminada',
       taintedInputSub: 'HTTP POST /api/v1/auth/callback',
       chokePoint: 'Punto de Estrangulamiento',
-      chokePointSub: 'CVE-2025-4128 • jsonwebtoken',
+      chokePointSub: 'CVE-2025-4128; jsonwebtoken',
       exfilSink: 'Sumidero de Exfiltración',
       exfilSinkSub: 'Pool de Producción PostgreSQL',
       remediationPr: 'PR de Remediación',
@@ -719,7 +719,7 @@ export const translations: Record<Language, I18nContent> = {
       step3Desc: 'Emite alertas normalizadas CEF y Elastic ECS hacia Splunk, Microsoft Sentinel o bloquea pull requests críticos en GitHub Actions.'
     },
     showcase: {
-      eyebrow: 'DEMOSTRACIÓN DE PRODUCTO • DEMOS DEL SISTEMA',
+      eyebrow: 'DEMOSTRACIÓN DE PRODUCTO; DEMOS DEL SISTEMA',
       title: 'Mira a Armelis en Acción',
       tabVideo: 'Tour Interactivo en Video',
       tabPhotos: 'Capturas y Fotos en HD',
@@ -728,7 +728,7 @@ export const translations: Record<Language, I18nContent> = {
       play: 'Reproducir',
       mute: 'Silenciar',
       unmute: 'Activar sonido',
-      clickToZoom: 'Haz clic en la imagen para inspeccionar especificaciones técnicas en HD ↗',
+      clickToZoom: 'Haz clic en la imagen para inspeccionar especificaciones técnicas en HD',
       videoChapters: [
         {
           title: '01 Síntesis de Grafos',
@@ -756,7 +756,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'Topología de Grafo de Ataque Multicapa',
           subtitle: 'Visualización de alcance desde endpoints HTTP públicos hasta bases de datos críticas.',
           badge: 'MOTOR DE GRAFO',
-          specs: 'Lienzo SVG • Simulación D3 Force • Renderizado sub-segundo',
+          specs: 'Lienzo SVG; Simulación D3 Force; Renderizado sub-segundo',
           desc: 'Elimina las listas planas de vulnerabilidades. Armelis representa cada dependencia y sumidero comprometido en un grafo acíclico dirigido (DAG) interactivo, resaltando el punto crítico que interrumpe la cadena completa.',
           details: [
             'Resaltado dinámico de rutas con animaciones de pulso visual',
@@ -768,7 +768,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'AST Profundo de Dependencias y Alcance de CVEs',
           subtitle: 'Correlación de avisos OSV.dev y GitHub con rutas reales de ejecución en el árbol de llamadas.',
           badge: 'ANALIZADOR AST',
-          specs: 'Parser Babel / SWC • Trazado de llamadas • Caché local offline',
+          specs: 'Parser Babel / SWC; Trazado de llamadas; Caché local offline',
           desc: 'Los escáneres comunes alertan sobre paquetes vulnerables incluso si sus funciones afectadas nunca son ejecutadas. Armelis analiza el árbol sintáctico AST para comprobar si tu código realmente invoca el símbolo vulnerable.',
           details: [
             'Cero falsos positivos en dependencias transitivas inactivas o no usadas',
@@ -780,7 +780,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'Puente de Telemetría SIEM Empresarial',
           subtitle: 'Transmisión de eventos CEF, Elastic ECS y Syslog RFC 5424 directo a tu SOC.',
           badge: 'TRANSMISOR SIEM',
-          specs: 'CEF v0.1 • Elastic ECS 8.x • Syslog RFC 5424 UDP/TCP',
+          specs: 'CEF v0.1; Elastic ECS 8.x; Syslog RFC 5424 UDP/TCP',
           desc: 'Armelis actúa como un sensor de seguridad perimetral, transformando cada ruta de ataque detectada en estructuras estándar listas para su ingesta en Splunk, Microsoft Sentinel, Datadog o Elasticsearch.',
           details: [
             'Exportación al portapapeles en 1 clic para triaje rápido de incidentes',
@@ -792,7 +792,7 @@ export const translations: Record<Language, I18nContent> = {
           title: 'Remediación Automatizada y Diffs de Código',
           subtitle: 'Generación de parches deterministas y prompts de IA en 1 clic para soluciones rápidas.',
           badge: 'REMEDIACIÓN',
-          specs: 'Unified Diff • Generador de parches AST • Prompts Copilot / Cursor',
+          specs: 'Unified Diff; Generador de parches AST; Prompts Copilot / Cursor',
           desc: 'Soluciona vulnerabilidades en segundos en vez de días. Armelis genera comparativas de código antes/después y prompts estructurados listos para insertar en Cursor, GitHub Copilot o Claude.',
           details: [
             'Diffs con sintaxis coloreada mostrando implementaciones inseguras vs saneadas',
@@ -849,13 +849,13 @@ export const translations: Record<Language, I18nContent> = {
       eyebrow: 'EL PUNTO CIEGO DE LA IA Y EL VIBECODING',
       title: 'Nadie sabe qué acaba de escribir la IA. Armelis demuestra si realmente es vulnerable.',
       subtitle: 'Cuando los desarrolladores programan a la velocidad de la luz mediante "vibecoding" con Cursor, Copilot y Claude Code, la seguridad se vuelve una ruleta rusa. Los escáneres viejos gritan por 800 líneas inofensivas mientras brechas críticas pasan a producción. Armelis devuelve la certeza determinista al desarrollo con IA.',
-      card1Badge: '01 • LA REALIDAD DEL VIBECODING',
+      card1Badge: '01; LA REALIDAD DEL VIBECODING',
       card1Title: 'Producción a 100x, Revisión a 0x',
       card1Desc: 'Los modelos de IA crean aplicaciones completas en minutos, introduciendo paquetes vulnerables alucinados, omitiendo validaciones de autorización y uniendo entradas HTTP externas directamente a bases de datos.',
-      card2Badge: '02 • EL DILEMA DEL ESCÁNER TRADICIONAL',
+      card2Badge: '02; EL DILEMA DEL ESCÁNER TRADICIONAL',
       card2Title: 'Los Escáneres Viejos Destruyen el Ritmo',
       card2Desc: 'Lanzar 600 alertas estáticas de CVE a un desarrollador causa fatiga instantánea de alertas. El resultado es ignorar los avisos y desplegar código inseguro en producción de todos modos.',
-      card3Badge: '03 • EL ARNÉS DETERMINISTA ARMELIS',
+      card3Badge: '03; EL ARNÉS DETERMINISTA ARMELIS',
       card3Title: 'Alcance Real por Grafos AST',
       card3Desc: 'Armelis analiza el árbol de llamadas AST de extremo a extremo. Si la vulnerabilidad no es alcanzable, guarda silencio. Si lo es, aísla el punto crítico exacto y te entrega un prompt en 1 clic para que tu IA lo corrija en segundos.',
       promptTitle: 'Prompt de Remediación para IA en 1 Clic',
@@ -864,7 +864,7 @@ export const translations: Record<Language, I18nContent> = {
 - Actualiza jsonwebtoken de 8.5.1 a ^9.0.2 (CVE-2025-4128)
 - Aplica algorithms: ['RS256'] explícito en jwt.verify()
 - Valida que req.user.tenantId coincida con order.tenantId antes de consultar la BD`,
-      ctaConsole: 'Auditar Repositorio de IA en la Consola →'
+      ctaConsole: 'Auditar Repositorio de IA en la Consola'
     },
     docs: {
       eyebrow: 'DOCUMENTACIÓN TÉCNICA',
@@ -885,13 +885,13 @@ export const translations: Record<Language, I18nContent> = {
       copySnippet: 'Copiar código'
     },
     platforms: {
-      eyebrow: 'DOS MODALIDADES • UNA MATRIZ DE DEFENSA',
+      eyebrow: 'DOS MODALIDADES; UNA MATRIZ DE DEFENSA',
       title: 'Ejecuta en cualquier lugar. De la terminal al escritorio.',
       title1: 'Armelis CLI y',
       title2: 'Comando de Escritorio.',
       lead: 'Automatiza la verificación de puntos críticos a alta velocidad en pipelines CI/CD sin interfaz, o comanda un HUD visual e interactivo de rutas de ataque en tu estación de trabajo local.',
       cliBadge: '⚡ NATIVO PARA TERMINAL Y CI/CD',
-      cliMeta: 'v0.1.0 • Node / Rust',
+      cliMeta: 'v0.1.0; Node / Rust',
       cliTitle: 'Armelis CLI',
       cliDesc: 'Inteligencia determinista de rutas de ataque en terminal, diseñada para desarrolladores, GitHub Actions automatizados, contenedores Docker y triaje SecOps.',
       cliFeat1Title: 'Tipografía con Sombra de Bloque 3D',
@@ -904,7 +904,7 @@ export const translations: Record<Language, I18nContent> = {
       cliFeat4Desc: 'Emite eventos estructurados a Splunk, Elasticsearch, QRadar y Wazuh en formatos CEF, ECS y Syslog RFC 5424.',
       cliFeat5Title: 'Modos Visuales Duales',
       cliFeat5Desc: 'Alterna entre --cold (Modo analítico frío) y --warm (Armadura protectora cálida).',
-      cliPreviewScanners: '● Escáneres: vuln, misconfig, secret, license',
+      cliPreviewScanners: 'Escáneres: vuln, misconfig, secret, license',
       cliPreviewStatus: '✔ Análisis Completo: 0 puntos de estrangulamiento críticos activos',
       cliBtnPowershell: 'Instalar mediante PowerShell',
       cliBtnCmd: 'Símbolo del Sistema (CMD)',
@@ -1030,7 +1030,7 @@ export const translations: Record<Language, I18nContent> = {
       copied: '¡Copiado! ✓'
     },
     footer: {
-      tagline: 'ARMELIS • INTELIGENCIA EN SEGURIDAD DE APLICACIONES',
+      tagline: 'ARMELIS; INTELIGENCIA EN SEGURIDAD DE APLICACIONES',
       privacy: 'Política de Privacidad',
       terms: 'Términos de Uso',
       license: 'Licencia MIT',
