@@ -1,15 +1,15 @@
 /* Armelis — Evidence Atlas. Visual system only; existing content and behavior remain. */
 :root {
-  --void: #0b1015;
-  --navy: #111920;
-  --panel: #172129;
-  --line: #2a3842;
-  --line-bright: #435965;
-  --ink: #f1f6f6;
-  --muted: #b1c1c8;
-  --dim: #8599a3;
-  --blue: #82d8e4;
-  --cyan: #82d8e4;
+  --void: #060a14;
+  --navy: #0c1828;
+  --panel: #12263e;
+  --line: #203c59;
+  --line-bright: #456d95;
+  --ink: #f4f8ff;
+  --muted: #b4c5dc;
+  --dim: #8ea6c3;
+  --blue: #2589ff;
+  --cyan: #64b0ff;
   --green: #71caa2;
   --orange: #efb76b;
   --accent-ink: #0b171b;
@@ -331,10 +331,11 @@ body { background: var(--void); color: var(--ink); font-family: 'IBM Plex Sans',
 }
 /* Evidence sheet refinement: the report is the signature, not simulated chrome. */
 .armelis-site[data-theme="cold"] {
-  --void:#101d22; --navy:#152a30; --panel:#1c3940; --line:#36565d; --line-bright:#54808b;
-  --ink:#f0fbf9; --muted:#bed6d6; --dim:#a0bdc0; --cyan:#5de2e3; --blue:#5de2e3;
-  --paper:#d9eceb; --paper-ink:#122d30; --paper-muted:#31595c; --paper-rule:#8aacad;
-  --paper-emphasis:#94d9d5; --paper-accent:#074d55;
+  --void:#060a14; --navy:#0c1828; --panel:#12263e; --line:#203c59; --line-bright:#456d95;
+  --ink:#f4f8ff; --muted:#b4c5dc; --dim:#8ea6c3; --cyan:#64b0ff; --blue:#2589ff;
+  --paper:#0e1e32; --paper-ink:#f4f8ff; --paper-muted:#a8bfdc; --paper-rule:#315577;
+  --paper-emphasis:#17385f; --paper-accent:#7fbcff;
+  --cta:#0069d8; --cta-ink:#fff;
 }
 .armelis-site[data-theme="warm"] {
   --void:#1e1812; --navy:#2b2118; --panel:#3b2d1e; --line:#574333; --line-bright:#89704e;
@@ -487,3 +488,17 @@ body { background: var(--void); color: var(--ink); font-family: 'IBM Plex Sans',
 .armelis-site .platform-trace>span:nth-child(2) { color:#f6cd91!important; }
 .armelis-site .platform-trace>span:nth-child(3) { color:#8fdfb9!important; }
 @media(max-width:760px){.armelis-site .steps{grid-template-columns:1fr;}}
+/* Cold mode — classic Armelis azure on near-black navy. Color only; layout unchanged. */
+.armelis-site[data-theme="cold"] .hero h1 em,
+.armelis-site[data-theme="cold"] .section-intro h2 em,
+.armelis-site[data-theme="cold"] .section-intro h2 strong,
+.armelis-site[data-theme="cold"] .showcase-header h2 em { color:var(--blue); }
+.armelis-site[data-theme="cold"] .docs-section .section-intro h2 em { color:var(--muted); }
+.armelis-site[data-theme="cold"] .cs-button-primary,
+.armelis-site[data-theme="cold"] .installer-primary-btn,
+.armelis-site[data-theme="cold"] .video-play-button,
+.armelis-site[data-theme="cold"] .video-play-overlay:hover .video-play-button { background:var(--cta); border-color:var(--cta); color:var(--cta-ink); }
+.armelis-site[data-theme="cold"] .cs-button-primary:hover,
+.armelis-site[data-theme="cold"] .installer-primary-btn:hover { background:#0056b7; border-color:#0056b7; color:#fff; }
+.armelis-site[data-theme="cold"] .site-header-actions .cs-button { background:transparent; border-color:var(--line-bright); color:var(--ink); }
+.armelis-site[data-theme="cold"] .hero-visual { outline:1px solid var(--paper-rule); outline-offset:-1px; }

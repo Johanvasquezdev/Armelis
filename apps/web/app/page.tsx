@@ -1330,7 +1330,7 @@ export default function HomePage() {
                     {copiedSnippet === 'docs-cli' ? 'Copied! ✓' : t.docs.copySnippet}
                   </button>
                 </div>
-                <pre className="docs-code-body">{`# 1. Install CLI globally
+                <pre className="docs-code-body" tabIndex={0}>{`# 1. Install CLI globally
 npm install -g @armelis/cli
 
 # 2. Run AST reachability analysis on current repo
@@ -1392,7 +1392,7 @@ armelis scan . --format sarif --out ./armelis.sarif`}</pre>
                     DAG Topology Trace
                   </span>
                 </div>
-                <pre className="docs-code-body" style={{ color: '#67e8f9' }}>{`[ 🌐 Public Ingress: POST /api/v1/auth/callback ]
+                <pre className="docs-code-body" tabIndex={0} style={{ color: '#67e8f9' }}>{`[ 🌐 Public Ingress: POST /api/v1/auth/callback ]
       │
       ▼  (Tainted token parameter)
 [ ⚙️ Auth Controller: verifyToken() ]
@@ -1459,7 +1459,7 @@ armelis scan . --format sarif --out ./armelis.sarif`}</pre>
                     {copiedSnippet === 'docs-siem' ? 'Copied! ✓' : t.docs.copySnippet}
                   </button>
                 </div>
-                <pre className="docs-code-body">{`# Stream CEF events directly to your SOC syslog collector
+                <pre className="docs-code-body" tabIndex={0}>{`# Stream CEF events directly to your SOC syslog collector
 armelis scan . --format cef --stream syslog://soc.internal:514
 
 # Sample event output:
@@ -1539,7 +1539,7 @@ jobs:
                     {copiedSnippet === 'docs-cicd' ? 'Copied! ✓' : t.docs.copySnippet}
                   </button>
                 </div>
-                <pre className="docs-code-body">{`name: Armelis Security Gate
+                <pre className="docs-code-body" tabIndex={0}>{`name: Armelis Security Gate
 on: [push, pull_request]
 
 jobs:
