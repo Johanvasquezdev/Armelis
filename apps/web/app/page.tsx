@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { animate } from 'animejs';
 import { gsap } from 'gsap';
 import { Button } from '../components/ui/button';
 import { translations, type Language } from '../lib/i18n';
@@ -31,10 +30,10 @@ const videoChapters = [
     terminalLines: [
       { type: 'cmd', text: '$ armelis trace . --cold' },
       { type: 'dim', text: 'Ingesting 14 dependencies, 4 API controllers, 1 Dockerfile...' },
-      { type: 'alert', text: '[!] EXPLOIT PATH DETECTED: GET /api/v1/orders/:id -> missing auth check -> DB' },
+      { type: 'alert', text: '[!] EXPLOIT PATH DETECTED: GET /api/v1/orders/:id, then missing auth check, then DB' },
       { type: 'choke', text: '[★] CHOKE POINT ISOLATED: controllers/orders.ts:42 (Enforce tenant validation)' },
       { type: 'cmd', text: '$ armelis break .' },
-      { type: 'success', text: '[✔] 100% EXPLOIT REACHABILITY ELIMINATED • Bedrock Security Active' }
+      { type: 'success', text: '[✔] 100% EXPLOIT REACHABILITY ELIMINATED; Bedrock Security Active' }
     ]
   },
   {
@@ -46,9 +45,9 @@ const videoChapters = [
     terminalLines: [
       { type: 'cmd', text: '> armelis-desktop --mode tactical-hud --live-trace' },
       { type: 'dim', text: 'Initializing native Rust 2.0 window (<38MB memory footprint)...' },
-      { type: 'alert', text: '[!] Attack Path Topology: Public Ingress -> CVE-2024-auth-bypass -> Production DB' },
+      { type: 'alert', text: '[!] Attack Path Topology: Public Ingress, then CVE-2024-auth-bypass, then Production DB' },
       { type: 'choke', text: '[★] Simulating Choke-Point Severance on orders API...' },
-      { type: 'success', text: '[✔] Threat Exposure Index: 84% ===> 0% [OPTIMAL DEFENSE]' },
+      { type: 'success', text: '[✔] Threat Exposure Index: 84% to 0% [OPTIMAL DEFENSE]' },
       { type: 'dim', text: 'Radial atmosphere synced with Cold analytical mode.' }
     ]
   },
@@ -89,9 +88,9 @@ const galleryCaptures = [
     id: 'desktop-hud',
     title: 'Tactical Desktop Command HUD',
     subtitle: 'Interactive reachability topology visualizer',
-    badge: 'DESKTOP APP • TAURI 2',
-    imageSrc: '/media/capture-desktop-hud.svg',
-    specs: 'Rust 2.0 • <40MB RAM • Native Sandbox',
+    badge: 'DESKTOP APP; TAURI 2',
+    imageSrc: '/media/capture-desktop-real.png',
+    specs: 'Rust 2.0; <40MB RAM; Native Sandbox',
     desc: 'Real-time node graph linking Public Ingress ➔ Vulnerability Choke Point ➔ Crown Jewel Database with live severance simulation and perimeter gauges.',
     details: [
       'Interactive force-directed graph linking endpoints to sensitive databases',
@@ -104,9 +103,9 @@ const galleryCaptures = [
     id: 'cli-terminal',
     title: 'Headless CI/CD & Terminal CLI',
     subtitle: 'Multi-scanner synthesis with 3D block shadow typography',
-    badge: 'CLI • HEADLESS',
+    badge: 'CLI; HEADLESS',
     imageSrc: '/media/capture-cli-terminal.svg',
-    specs: 'Windows, macOS, Linux • CI/CD Native',
+    specs: 'Windows, macOS, Linux; CI/CD Native',
     desc: 'Terminal-first attack-path intelligence with live Git branch detection, multi-engine AST correlation (Trivy, Semgrep, Gitleaks), and lateral hop tracing.',
     details: [
       '3D Block Shadow typography with UTC telemetry',
@@ -119,9 +118,9 @@ const galleryCaptures = [
     id: 'github-analyzer',
     title: 'GitHub Live Repository Analyzer',
     subtitle: 'Dynamic 0-100 mathematical posture calculation',
-    badge: 'WEB CONSOLE • NEXT.JS 16',
-    imageSrc: '/media/capture-github-analyzer.svg',
-    specs: 'Turbopack • Local-First • No Cloud Tracking',
+    badge: 'WEB CONSOLE; NEXT.JS 16',
+    imageSrc: '/media/capture-console-real.png',
+    specs: 'Turbopack; Local-First; No Cloud Tracking',
     desc: 'Analyze public or private GitHub repositories by URL. Computes dynamic posture score from actual findings and generates copy-paste remediation prompts for AI agents.',
     details: [
       'Dynamic mathematical posture score: 100 - (crit*28 + high*14 + med*6 + low*1)',
@@ -135,8 +134,8 @@ const galleryCaptures = [
     title: 'Enterprise SIEM & Telemetry Pipeline',
     subtitle: 'CEF, ECS, and RFC 5424 Syslog stream',
     badge: 'SOC INTEGRATION',
-    imageSrc: '/media/capture-siem-stream.svg',
-    specs: 'CEF • ECS • RFC 5424 • Wazuh & Splunk',
+    imageSrc: '/media/capture-siem-real.png',
+    specs: 'CEF; ECS; RFC 5424; Wazuh & Splunk',
     desc: 'Emits standardized Common Event Format and Elastic Common Schema events directly into enterprise SOC SIEM pipelines without external telemetry leaks.',
     details: [
       'Native CEF event emission with attack chain and choke-point labels',
@@ -280,36 +279,17 @@ export default function HomePage() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.hero-copy > *',
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, stagger: 0.09, ease: 'power3.out' }
-      );
-      gsap.fromTo(
-        '.scan-console',
-        { y: 28, opacity: 0, rotateX: 5 },
-        { y: 0, opacity: 1, rotateX: 0, duration: 1, delay: 0.18, ease: 'power3.out' }
-      );
-      gsap.to('.radar-sweep', { rotate: 360, duration: 7, repeat: -1, ease: 'none' });
-      animate('.path-node', {
-        translateY: [12, 0],
-        opacity: [0, 1],
-        delay: 150,
-        duration: 650,
-        ease: 'out(4)'
-      });
+      gsap.fromTo('.hero-visual', { y: 12 }, { y: 0, duration: 0.65, ease: 'power3.out' });
     });
     return () => ctx.revert();
   }, []);
 
   return (
     <main className="armelis-site" data-theme={theme}>
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-      
+
       {/* Site Header */}
       <header className="site-header shell">
-        <Link className="brand-lockup" href="/" aria-label="Home">
+        <Link className="brand-lockup" href="/" aria-label="ARME[LIS] Home">
           <BrandWordmark theme={theme} />
         </Link>
         <nav aria-label="Primary navigation">
@@ -384,7 +364,7 @@ export default function HomePage() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
-              GitHub <span>↗</span>
+              GitHub
             </a>
           </Button>
         </div>
@@ -465,7 +445,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>{t.nav.liveConsole}</span>
-                <b>↗</b>
+
               </Link>
               <Link
                 href="#showcase"
@@ -473,7 +453,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>{t.nav.showcase}</span>
-                <b>→</b>
+
               </Link>
               <Link
                 href="#platforms"
@@ -481,7 +461,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>{t.nav.platforms}</span>
-                <b>→</b>
+
               </Link>
               <Link
                 href="#how-it-works"
@@ -489,7 +469,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>{t.nav.howItWorks}</span>
-                <b>→</b>
+
               </Link>
               <Link
                 href="#docs"
@@ -497,7 +477,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span style={{ color: 'var(--cyan)' }}>{t.nav.docs}</span>
-                <b>→</b>
+
               </Link>
               <Link
                 href="#install"
@@ -505,7 +485,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>{t.nav.install}</span>
-                <b>→</b>
+
               </Link>
               <Link
                 href="#open-source"
@@ -513,7 +493,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>{t.nav.openSource}</span>
-                <b>→</b>
+
               </Link>
               <a
                 href="https://github.com/Johanvasquezdev/armelis"
@@ -523,7 +503,7 @@ export default function HomePage() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>GitHub Repository</span>
-                <b>↗</b>
+
               </a>
               <div style={{ borderTop: '1px solid var(--line)', paddingTop: '12px', marginTop: '6px', display: 'flex', gap: '16px', justifyContent: 'space-between' }}>
                 <Link
@@ -558,7 +538,7 @@ export default function HomePage() {
       <section className="hero shell" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">
-            {t.hero.badge} <span className="eyebrow-rule" />
+            {t.hero.badge}
           </p>
           <h1 id="hero-title">
             {t.hero.title1}<br />
@@ -571,7 +551,7 @@ export default function HomePage() {
             <Button asChild size="md">
               <Link href="/dashboard" onClick={() => trackLiveConsoleLaunch('hero')}>
                 <span>{t.hero.openConsole}</span>
-                <span aria-hidden="true">→</span>
+
               </Link>
             </Button>
             <a
@@ -589,27 +569,23 @@ export default function HomePage() {
               target="_blank"
               rel="noreferrer"
             >
-              {lang === 'es' ? 'Clonar en GitHub (MIT)' : 'Clone on GitHub (MIT)'} <span>↗</span>
+              {lang === 'es' ? 'Clonar en GitHub (MIT)' : 'Clone on GitHub (MIT)'}
             </a>
           </div>
           <p className="hero-proof">
             <span>{t.hero.badge1}</span>
-            <i /> {t.hero.badge2} <i /> {t.hero.badge3}
+            <span>{t.hero.badge2}</span>
+            <span>{t.hero.badge3}</span>
           </p>
         </div>
 
-        {/* 3D Console Perspective (Blender Motion Style) */}
-        <div className="hero-visual" aria-label="Sample Armelis attack path visualization">
-          <div className="console-orbit orbit-a" />
-          <div className="console-orbit orbit-b" />
-          <div className="radar-sweep" />
+        {/* Evidence sheet: sample attack trajectory */}
+        <figure className="hero-visual" aria-label={lang === "es" ? "Ruta de ataque de ejemplo de Armelis" : "Sample Armelis attack path visualization"}>
           <div className="scan-console">
-            <div className="console-top">
-              <span className="live-dot" /> {lang === 'es' ? 'escaneo muestra / storefront-api' : 'sample scan / storefront-api'} <b>{lang === 'es' ? 'LISTO' : 'READY'}</b>
+            <div className="console-top"> {lang === 'es' ? 'escaneo muestra / storefront-api' : 'sample scan / storefront-api'} <b>{lang === 'es' ? 'LISTO' : 'READY'}</b>
             </div>
             <div className="console-body">
               <div className="console-repo">
-                <div className="repo-mark">⌘</div>
                 <div>
                   <strong>storefront-api</strong>
                   <small>{lang === 'es' ? 'repositorio conectado' : 'connected repository'}</small>
@@ -625,24 +601,22 @@ export default function HomePage() {
                       <strong>{i === 0 ? t.hero.taintedInput : i === 1 ? t.hero.chokePoint : t.hero.exfilSink}</strong>
                       <small>{i === 0 ? t.hero.taintedInputSub : i === 1 ? t.hero.chokePointSub : t.hero.exfilSinkSub}</small>
                     </div>
-                    {i < findings.length - 1 && <div className="path-connector" />}
                   </div>
                 ))}
               </div>
               <div className="fix-callout">
-                <div className="fix-spark">✦</div>
                 <div>
                   <span>{lang === 'es' ? 'REPARAR PRIMERO' : 'FIX FIRST'}</span>
                   <strong>{lang === 'es' ? 'Verificar que order.user_id coincida con la sesión.' : 'Verify order.user_id matches authenticated session.'}</strong>
                   <p>{lang === 'es' ? 'Una sola verificación de autorización rompe toda la cadena del exploit.' : 'One single authorization check breaks the entire exploit chain.'}</p>
                 </div>
-                <b>→</b>
+
               </div>
             </div>
           </div>
           <span className="visual-caption caption-a">{lang === 'es' ? '01 / AST + Secretos Correlacionados' : '01 / AST + Secrets Correlated'}</span>
           <span className="visual-caption caption-b">{lang === 'es' ? '02 / Mapeado a MITRE ATT&CK' : '02 / MITRE ATT&CK Mapped'}</span>
-        </div>
+        </figure>
       </section>
 
       {/* How It Works Section */}
@@ -683,7 +657,6 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-intro">
             <p className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--cyan)' }} />
               {t.aiVibecoding.eyebrow}
             </p>
             <h2 style={{ fontSize: 'clamp(32px, 4.5vw, 54px)', lineHeight: 1.05, margin: '10px 0 16px' }}>
@@ -762,7 +735,6 @@ export default function HomePage() {
                   <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                 </svg>
                 <span>{t.showcase.eyebrow}</span>
-                <span className="eyebrow-rule" />
               </p>
               <h2 style={{ margin: '8px 0 0', fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 0.9 }}>
                 {t.showcase.title.split(' ')[0]} {t.showcase.title.split(' ')[1] || ''}<br />
@@ -776,7 +748,7 @@ export default function HomePage() {
             </div>
 
             {/* Mode Switcher: Videos vs Photos */}
-            <div className="showcase-mode-switcher" role="tablist" aria-label="Showcase view mode">
+            <div className="showcase-mode-switcher" role="group" aria-label="Showcase view mode">
               <button
                 type="button"
                 className={`showcase-mode-btn ${showcaseMode === 'video' ? 'active' : ''}`}
@@ -808,11 +780,6 @@ export default function HomePage() {
               {/* Top Chrome Bar */}
               <div className="media-window-bar">
                 <div className="media-window-left">
-                  <div className="media-window-dots">
-                    <span className="media-window-dot" style={{ background: '#ef4444' }} />
-                    <span className="media-window-dot" style={{ background: '#f59e0b' }} />
-                    <span className="media-window-dot" style={{ background: '#10b981' }} />
-                  </div>
                   <div className="media-window-title">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <polygon points="5 3 19 12 5 21 5 3" />
@@ -822,7 +789,7 @@ export default function HomePage() {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span className="media-window-badge">
-                    <span>●</span> {videoChapters[videoChapter].badge}
+                     {videoChapters[videoChapter].badge}
                   </span>
                   <span className="media-window-badge" style={{ borderColor: 'var(--line-bright)', color: 'var(--muted)', background: 'transparent' }}>
                     4K 60FPS
@@ -838,13 +805,12 @@ export default function HomePage() {
                       <span style={{ color: 'var(--cyan)', fontWeight: 700, fontSize: '12px', letterSpacing: '0.08em' }}>
                         CHAPTER 0{videoChapter + 1}
                       </span>
-                      <span style={{ color: 'var(--dim)', fontSize: '12px' }}>•</span>
                       <span style={{ color: 'var(--ink)', fontWeight: 700, fontSize: '13px' }}>
                         {videoChapters[videoChapter].title}
                       </span>
                     </div>
                     <span style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'monospace' }}>
-                      AIR-GAPPED ENVIRONMENT • 100% LOCAL EXECUTION
+                      AIR-GAPPED ENVIRONMENT; 100% LOCAL EXECUTION
                     </span>
                   </div>
 
@@ -878,7 +844,7 @@ export default function HomePage() {
                       Target: Johanvasquezdev/armelis (MIT License)
                     </span>
                     <span style={{ fontSize: '11px', color: 'var(--cyan)', fontWeight: 600 }}>
-                      {isPlaying ? '● SIMULATING LIVE EXECUTION' : 'PAUSED • CLICK TO PLAY'}
+                      {isPlaying ? 'SIMULATING LIVE EXECUTION' : 'PAUSED; CLICK TO PLAY'}
                     </span>
                   </div>
                 </div>
@@ -994,8 +960,8 @@ export default function HomePage() {
                     }}
                   >
                     <div className="video-chapter-meta">
-                      <span>0{idx + 1} • {ch.duration}</span>
-                      <span>{videoChapter === idx && isPlaying ? '● PLAYING' : 'SELECT'}</span>
+                      <span>0{idx + 1}; {ch.duration}</span>
+                      <span>{videoChapter === idx && isPlaying ? 'PLAYING' : 'SELECT'}</span>
                     </div>
                     <div className="video-chapter-title">{ch.title}</div>
                     <div className="video-chapter-desc">{ch.desc}</div>
@@ -1053,7 +1019,7 @@ export default function HomePage() {
                           fontSize: '12px'
                         }}
                       >
-                        Inspect Details <span>→</span>
+                        Inspect Details
                       </button>
                     </div>
                   </div>
@@ -1083,16 +1049,14 @@ export default function HomePage() {
         </div>
         <div className="comparison">
           <div className="signal-column">
-            <span className="column-label">{t.comparison.legacyTitle} • {t.comparison.legacyTag}</span>
+            <span className="column-label">{t.comparison.legacyTitle}; {t.comparison.legacyTag}</span>
             {t.comparison.legacyPoints.map((point, i) => (
-              <p key={i}>
-                <i className={i % 2 === 0 ? 'signal orange' : 'signal blue'} /> {point}
+              <p key={i}> {point}
               </p>
             ))}
           </div>
-          <div className="comparison-beam">→</div>
           <div className="signal-column resolved">
-            <span className="column-label">{t.comparison.armelisTitle} • {t.comparison.armelisTag}</span>
+            <span className="column-label">{t.comparison.armelisTitle}; {t.comparison.armelisTag}</span>
             <div className="resolved-row">
               <span>✓</span>
               <div>
@@ -1165,23 +1129,18 @@ export default function HomePage() {
             </p>
             <ul className="platform-features">
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.cliFeat1Title}:</strong> {t.platforms.cliFeat1Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.cliFeat2Title}:</strong> {t.platforms.cliFeat2Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.cliFeat3Title}:</strong> {t.platforms.cliFeat3Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.cliFeat4Title}:</strong> {t.platforms.cliFeat4Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.cliFeat5Title}:</strong> {t.platforms.cliFeat5Desc}</span>
               </li>
             </ul>
@@ -1195,12 +1154,12 @@ export default function HomePage() {
             <div style={{ marginTop: '20px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <Button asChild size="sm">
                 <a href="#install" onClick={() => { setInstallTab('cli'); setCliShell('powershell'); }}>
-                  {t.platforms.cliBtnPowershell} <span>→</span>
+                  {t.platforms.cliBtnPowershell}
                 </a>
               </Button>
               <Button asChild size="sm" variant="ghost">
                 <a href="#install" onClick={() => { setInstallTab('cli'); setCliShell('cmd'); }}>
-                  {t.platforms.cliBtnCmd} <span>→</span>
+                  {t.platforms.cliBtnCmd}
                 </a>
               </Button>
             </div>
@@ -1220,33 +1179,28 @@ export default function HomePage() {
             </p>
             <ul className="platform-features">
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.desktopFeat1Title}:</strong> {t.platforms.desktopFeat1Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.desktopFeat2Title}:</strong> {t.platforms.desktopFeat2Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.desktopFeat3Title}:</strong> {t.platforms.desktopFeat3Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.desktopFeat4Title}:</strong> {t.platforms.desktopFeat4Desc}</span>
               </li>
               <li>
-                <i>✓</i>
                 <span><strong>{t.platforms.desktopFeat5Title}:</strong> {t.platforms.desktopFeat5Desc}</span>
               </li>
             </ul>
 
             <div className="platform-preview-terminal" style={{ color: 'var(--ink)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+              <div className="platform-trace">
                 <span style={{ color: '#ef4444' }}>{t.platforms.desktopPreviewIngress}</span>
-                <span>──▶</span>
+
                 <span style={{ color: '#f59e0b' }}>{t.platforms.desktopPreviewChoke}</span>
-                <span>──▶</span>
+
                 <span style={{ color: '#10b981' }}>{t.platforms.desktopPreviewAsset}</span>
               </div>
               <div style={{ color: 'var(--cyan)', fontSize: '11px' }}>
@@ -1264,7 +1218,7 @@ export default function HomePage() {
                     trackInstallerDownload('windows');
                   }}
                 >
-                  {t.platforms.downloadInstaller} <span>→</span>
+                  {t.platforms.downloadInstaller}
                 </a>
               </Button>
               <Button asChild size="sm" variant="ghost">
@@ -1276,7 +1230,7 @@ export default function HomePage() {
                     trackInstallerDownload('source');
                   }}
                 >
-                  {t.platforms.buildFromSource} <span>→</span>
+                  {t.platforms.buildFromSource}
                 </a>
               </Button>
             </div>
@@ -1295,7 +1249,7 @@ export default function HomePage() {
         </div>
 
         {/* Documentation Navigation Tabs */}
-        <div className="docs-tabs-nav" role="tablist" aria-label="Documentation Categories">
+        <div className="docs-tabs-nav" role="group" aria-label="Documentation Categories">
           <button
             type="button"
             className={`docs-tab-btn ${docsTab === 'cli' ? 'active' : ''}`}
@@ -1368,11 +1322,6 @@ export default function HomePage() {
               </div>
               <div className="docs-code-card">
                 <div className="docs-code-header">
-                  <div className="docs-code-dots">
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                  </div>
                   <button
                     type="button"
                     className="install-copy-btn"
@@ -1381,7 +1330,7 @@ export default function HomePage() {
                     {copiedSnippet === 'docs-cli' ? 'Copied! ✓' : t.docs.copySnippet}
                   </button>
                 </div>
-                <pre className="docs-code-body">{`# 1. Install CLI globally
+                <pre className="docs-code-body" tabIndex={0}>{`# 1. Install CLI globally
 npm install -g @armelis/cli
 
 # 2. Run AST reachability analysis on current repo
@@ -1439,16 +1388,11 @@ armelis scan . --format sarif --out ./armelis.sarif`}</pre>
               </div>
               <div className="docs-code-card">
                 <div className="docs-code-header">
-                  <div className="docs-code-dots">
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                  </div>
                   <span style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'monospace' }}>
                     DAG Topology Trace
                   </span>
                 </div>
-                <pre className="docs-code-body" style={{ color: '#67e8f9' }}>{`[ 🌐 Public Ingress: POST /api/v1/auth/callback ]
+                <pre className="docs-code-body" tabIndex={0} style={{ color: '#67e8f9' }}>{`[ 🌐 Public Ingress: POST /api/v1/auth/callback ]
       │
       ▼  (Tainted token parameter)
 [ ⚙️ Auth Controller: verifyToken() ]
@@ -1507,11 +1451,6 @@ armelis scan . --format sarif --out ./armelis.sarif`}</pre>
               </div>
               <div className="docs-code-card">
                 <div className="docs-code-header">
-                  <div className="docs-code-dots">
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                  </div>
                   <button
                     type="button"
                     className="install-copy-btn"
@@ -1520,7 +1459,7 @@ armelis scan . --format sarif --out ./armelis.sarif`}</pre>
                     {copiedSnippet === 'docs-siem' ? 'Copied! ✓' : t.docs.copySnippet}
                   </button>
                 </div>
-                <pre className="docs-code-body">{`# Stream CEF events directly to your SOC syslog collector
+                <pre className="docs-code-body" tabIndex={0}>{`# Stream CEF events directly to your SOC syslog collector
 armelis scan . --format cef --stream syslog://soc.internal:514
 
 # Sample event output:
@@ -1576,11 +1515,6 @@ CEF:0|Armelis|AppSecEngine|0.1.3|CHOKE_POINT_ISOLATED|Critical Choke Point|9|
               </div>
               <div className="docs-code-card">
                 <div className="docs-code-header">
-                  <div className="docs-code-dots">
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                    <span className="docs-code-dot" />
-                  </div>
                   <button
                     type="button"
                     className="install-copy-btn"
@@ -1605,7 +1539,7 @@ jobs:
                     {copiedSnippet === 'docs-cicd' ? 'Copied! ✓' : t.docs.copySnippet}
                   </button>
                 </div>
-                <pre className="docs-code-body">{`name: Armelis Security Gate
+                <pre className="docs-code-body" tabIndex={0}>{`name: Armelis Security Gate
 on: [push, pull_request]
 
 jobs:
@@ -1678,7 +1612,7 @@ jobs:
               rel="noreferrer"
               style={{ marginTop: '16px', color: '#38bdf8', fontWeight: 700 }}
             >
-              {t.openSource.viewSource} →
+              {t.openSource.viewSource}
             </a>
           </article>
         </div>
@@ -1698,7 +1632,7 @@ jobs:
         </div>
 
         {/* Interactive Tab Switcher */}
-        <div className="install-tab-bar" role="tablist">
+        <div className="install-tab-bar" role="group" aria-label="Installation options">
           <button
             type="button"
             className={`install-tab-btn ${installTab === 'cli' ? 'active' : ''}`}
@@ -2094,17 +2028,17 @@ jobs:
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
                       ~12.4 MB
                     </span>
-                    <span>•</span>
+
                     <span>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.901-1.851" /></svg>
                       Windows 10 / 11 (x64)
                     </span>
-                    <span>•</span>
+
                     <span>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                       SHA-256 Verified
                     </span>
-                    <span>•</span>
+
                     <span>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                       MIT License
@@ -2212,7 +2146,7 @@ jobs:
         <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '36px' }}>
           <Button asChild>
             <Link href="/dashboard" onClick={() => trackLiveConsoleLaunch('bottom_cta')}>
-              {t.install.launchConsole} <span>→</span>
+              {t.install.launchConsole}
             </Link>
           </Button>
           <Button asChild variant="ghost">
@@ -2236,11 +2170,9 @@ jobs:
           <Link href="/privacy" style={{ color: 'var(--muted)', textDecoration: 'none', transition: 'color 150ms ease' }}>
             {t.footer.privacy}
           </Link>
-          <span style={{ opacity: 0.3 }}>•</span>
           <Link href="/terms" style={{ color: 'var(--muted)', textDecoration: 'none', transition: 'color 150ms ease' }}>
             {t.footer.terms}
           </Link>
-          <span style={{ opacity: 0.3 }}>•</span>
           <a
             href="https://github.com/Johanvasquezdev/armelis"
             target="_blank"
