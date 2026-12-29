@@ -131,7 +131,7 @@ export default function DashboardPage() {
           {
             stepLabel: 'BARRIER 4 • ARCHITECTURE',
             source: 'Armelis Core',
-            color: '#38bdf8',
+            color: '#82d8e4',
             title: 'Air-Gapped Crown Jewels',
             description: 'Production datastores and secrets operate behind zero-trust boundaries.'
           }
@@ -426,10 +426,10 @@ export default function DashboardPage() {
   }
 
   return (
-    <main
+    <main className="armelis-console"
       style={{
         minHeight: '100vh',
-        background: '#060b17',
+        background: '#0b1015',
         color: '#f1f5f9',
         fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
         paddingBottom: '80px'
@@ -438,7 +438,7 @@ export default function DashboardPage() {
       {/* Top Header Bar (Clean, Solid, No Glassmorphic Blur) */}
       <header
         style={{
-          background: '#0a1122',
+          background: '#111920',
           borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
           padding: '16px 32px',
           display: 'flex',
@@ -473,13 +473,13 @@ export default function DashboardPage() {
               }}
             />
             <span style={{ fontSize: '24px', fontWeight: 800, letterSpacing: '-0.4px', fontFamily: "'Gilroy', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
-              ARME<span style={{ color: '#00e5ff' }}>[LIS]</span>
+              ARME<span style={{ color: '#82d8e4' }}>[LIS]</span>
             </span>
           </Link>
 
           <span style={{ color: '#334155', fontSize: '15px' }}>/</span>
 
-          <span style={{ fontSize: '13px', fontWeight: 600, color: '#94a3b8' }}>
+          <span style={{ fontSize: '13px', fontWeight: 600, color: '#b1c1c8' }}>
             AI-Assisted Security Console
           </span>
         </div>
@@ -495,7 +495,7 @@ export default function DashboardPage() {
               borderRadius: '20px',
               background: 'rgba(56, 189, 248, 0.08)',
               border: '1px solid rgba(56, 189, 248, 0.25)',
-              color: '#38bdf8',
+              color: '#82d8e4',
               fontSize: '12px'
             }}
           >
@@ -510,7 +510,7 @@ export default function DashboardPage() {
             style={{
               padding: '7px 14px',
               borderRadius: '6px',
-              background: '#0f172a',
+              background: '#172129',
               border: '1px solid rgba(255, 255, 255, 0.12)',
               color: '#e2e8f0',
               fontSize: '12px',
@@ -526,8 +526,8 @@ export default function DashboardPage() {
             style={{
               padding: '7px 14px',
               borderRadius: '6px',
-              background: '#0f172a',
-              color: '#94a3b8',
+              background: '#172129',
+              color: '#b1c1c8',
               fontSize: '12px',
               fontWeight: 600,
               textDecoration: 'none',
@@ -540,15 +540,15 @@ export default function DashboardPage() {
       </header>
 
       {/* Main Content Shell */}
-      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '32px 24px' }}>
+      <div className="console-content" style={{ maxWidth: '1160px', margin: '0 auto', padding: '32px 24px' }}>
         
         {/* GitHub Live Repository Security Analyzer Bar */}
         <section
-          aria-label="GitHub Repository Security Analyzer"
+          className="console-analyzer" aria-label="GitHub Repository Security Analyzer"
           style={{
             padding: '22px 24px',
             borderRadius: '14px',
-            background: 'linear-gradient(145deg, #0d182e 0%, #081224 100%)',
+            background: '#111920',
             border: '1px solid rgba(0, 229, 255, 0.25)',
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.35)',
             marginBottom: '24px'
@@ -556,7 +556,7 @@ export default function DashboardPage() {
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#16233f', display: 'grid', placeItems: 'center', color: '#fff', flexShrink: 0 }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#242f38', display: 'grid', placeItems: 'center', color: '#fff', flexShrink: 0 }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                 </svg>
@@ -565,7 +565,7 @@ export default function DashboardPage() {
                 <h2 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#f8fafc', letterSpacing: '-0.3px' }}>
                   GitHub Repository Security Analyzer
                 </h2>
-                <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#94a3b8', lineHeight: 1.4 }}>
+                <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#b1c1c8', lineHeight: 1.4 }}>
                   Audits package manifests against Google OSV.dev and GitHub Security Advisories in real time (zero mock CVEs).
                 </p>
               </div>
@@ -582,7 +582,7 @@ export default function DashboardPage() {
                 borderRadius: '8px',
                 background: isConnected ? 'rgba(16, 185, 129, 0.12)' : '#101c33',
                 border: isConnected ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(0, 229, 255, 0.25)',
-                color: isConnected ? '#34d399' : '#00e5ff',
+                color: isConnected ? '#34d399' : '#82d8e4',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer'
@@ -621,7 +621,7 @@ export default function DashboardPage() {
                 boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.3)'
               }}
             >
-              <span style={{ color: '#64748b', fontSize: '13px', fontFamily: 'monospace', marginRight: '6px' }}>
+              <span style={{ color: '#8599a3', fontSize: '13px', fontFamily: 'monospace', marginRight: '6px' }}>
                 https://github.com/
               </span>
               <input
@@ -648,8 +648,8 @@ export default function DashboardPage() {
               style={{
                 padding: '0 24px',
                 borderRadius: '8px',
-                background: isAnalyzing ? '#1e293b' : 'linear-gradient(135deg, #0070f3, #00e5ff)',
-                color: isAnalyzing ? '#94a3b8' : '#040711',
+                background: isAnalyzing ? '#1e293b' : '#82d8e4',
+                color: isAnalyzing ? '#b1c1c8' : '#040711',
                 fontWeight: 800,
                 fontSize: '13px',
                 border: 'none',
@@ -658,7 +658,7 @@ export default function DashboardPage() {
                 alignItems: 'center',
                 gap: '8px',
                 minHeight: '44px',
-                boxShadow: isAnalyzing ? 'none' : '0 4px 16px rgba(0, 229, 255, 0.25)'
+                boxShadow: isAnalyzing ? 'none' : 'none'
               }}
             >
               {isAnalyzing ? (
@@ -692,12 +692,12 @@ export default function DashboardPage() {
           {/* Live Progress Bar when Analyzing */}
           {isAnalyzing && (
             <div style={{ marginTop: '16px', padding: '12px 16px', borderRadius: '8px', background: 'rgba(0, 229, 255, 0.08)', border: '1px solid rgba(0, 229, 255, 0.2)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#00e5ff', fontWeight: 600, marginBottom: '6px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#82d8e4', fontWeight: 600, marginBottom: '6px' }}>
                 <span>{scanStep}</span>
                 <span>Fetching metadata...</span>
               </div>
               <div style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.1)', borderRadius: '2px', overflow: 'hidden' }}>
-                <div style={{ width: '75%', height: '100%', background: 'linear-gradient(90deg, #0070f3, #00e5ff)', borderRadius: '2px' }} />
+                <div style={{ width: '75%', height: '100%', background: '#82d8e4', borderRadius: '2px' }} />
               </div>
             </div>
           )}
@@ -716,7 +716,7 @@ export default function DashboardPage() {
               alignItems: 'center'
             }}
           >
-            <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <span style={{ fontSize: '11px', color: '#82d8e4', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Findings source
             </span>
             <button
@@ -754,7 +754,7 @@ export default function DashboardPage() {
               style={{
                 padding: '8px 14px',
                 borderRadius: '8px',
-                background: 'linear-gradient(135deg, #0070f3, #00e5ff)',
+                background: '#82d8e4',
                 border: 'none',
                 color: '#040711',
                 fontSize: '12px',
@@ -764,7 +764,7 @@ export default function DashboardPage() {
             >
               Load Trivy fixture
             </button>
-            <span style={{ fontSize: '11px', color: '#94a3b8', flex: '1 1 220px' }}>
+            <span style={{ fontSize: '11px', color: '#b1c1c8', flex: '1 1 220px' }}>
               Prefer real scans: <code style={{ color: '#cbd5e1' }}>node scripts/scan-to-json.js . -o scan.json</code> then Import.
             </span>
           </div>
@@ -788,12 +788,12 @@ export default function DashboardPage() {
 
           {/* Quick Preset Chips */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '11px', color: '#8599a3', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Quick Presets:
             </span>
             {[
-              { name: 'Johanvasquezdev/armelis', badge: 'Audited Core', color: '#38bdf8' },
-              { name: 'retail-corp/storefront-api', badge: 'Metadata only', color: '#94a3b8' },
+              { name: 'Johanvasquezdev/armelis', badge: 'Audited Core', color: '#82d8e4' },
+              { name: 'retail-corp/storefront-api', badge: 'Metadata only', color: '#b1c1c8' },
               { name: 'juice-shop/juice-shop', badge: 'OWASP Benchmark', color: '#facc15' },
               { name: 'expressjs/express', badge: 'Dependency Map', color: '#a78bfa' }
             ].map((preset) => (
@@ -869,12 +869,12 @@ export default function DashboardPage() {
               <span style={{ fontSize: '10px' }}>↗</span>
             </a>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#64748b' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#8599a3' }}>
               <span>branch: <strong style={{ color: '#cbd5e1' }}>{activeBranch}</strong></span>
               <span>•</span>
-              <span>commit: <strong style={{ color: '#00e5ff' }}>{activeCommit}</strong></span>
+              <span>commit: <strong style={{ color: '#82d8e4' }}>{activeCommit}</strong></span>
               <span>•</span>
-              <span>language: <strong style={{ color: '#38bdf8' }}>{repoLang}</strong></span>
+              <span>language: <strong style={{ color: '#82d8e4' }}>{repoLang}</strong></span>
               {repoStars !== null && (
                 <>
                   <span>•</span>
@@ -899,24 +899,24 @@ export default function DashboardPage() {
                 </span>
               );
             })()}
-            <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '4px', background: dataSource === 'empty' ? '#0f1b33' : 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56,189,248,0.35)', fontWeight: 700 }}>
+            <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '4px', background: dataSource === 'empty' ? '#0f1b33' : 'rgba(56, 189, 248, 0.15)', color: '#82d8e4', border: '1px solid rgba(56,189,248,0.35)', fontWeight: 700 }}>
               Trivy{dataSource === 'empty' ? '' : ' · active'}
             </span>
-            <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '4px', background: '#0a1224', color: '#64748b', border: '1px solid rgba(255,255,255,0.06)' }}>Semgrep · Soon</span>
-            <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '4px', background: '#0a1224', color: '#64748b', border: '1px solid rgba(255,255,255,0.06)' }}>Gitleaks · Soon</span>
+            <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '4px', background: '#0a1224', color: '#8599a3', border: '1px solid rgba(255,255,255,0.06)' }}>Semgrep · Soon</span>
+            <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '4px', background: '#0a1224', color: '#8599a3', border: '1px solid rgba(255,255,255,0.06)' }}>Gitleaks · Soon</span>
           </div>
         </div>
 
         {/* Title & Posture Health Section */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '28px', marginBottom: '32px' }}>
           <div>
-            <span style={{ color: '#00e5ff', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            <span style={{ color: '#82d8e4', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               SECURITY FOR AI-ASSISTED TEAMS & DEVELOPERS
             </span>
             <h1 style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-0.6px', margin: '6px 0 10px' }}>
               Trivy Findings & Hypothesized Paths
             </h1>
-            <p style={{ color: '#94a3b8', fontSize: '14px', maxWidth: '640px', lineHeight: 1.6, margin: 0 }}>
+            <p style={{ color: '#b1c1c8', fontSize: '14px', maxWidth: '640px', lineHeight: 1.6, margin: 0 }}>
               Import Trivy-normalized findings (or load the sample fixture). Attack paths shown below are hypothesized heuristics — not confirmed reachability. Semgrep and Gitleaks are not wired yet.
             </p>
           </div>
@@ -933,7 +933,7 @@ export default function DashboardPage() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', marginBottom: '10px' }}>
-              <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '11px', color: '#b1c1c8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
                 Posture Score
               </span>
               <span style={{ fontSize: '13px', color: postureColor, fontWeight: 800, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
@@ -942,26 +942,26 @@ export default function DashboardPage() {
             </div>
             <div style={{ width: '100%', height: '6px', borderRadius: '999px', background: 'rgba(255, 255, 255, 0.08)', overflow: 'hidden', display: 'flex', gap: '2px' }}>
               {cleanBarWidth > 0 ? (
-                <div style={{ width: '100%', background: '#10b981', transition: 'width 300ms ease' }} />
+                <div style={{ width: '100%', background: '#10b981' }} />
               ) : (
                 <>
-                  {critBarWidth > 0 && <div style={{ width: `${critBarWidth}%`, background: '#ef4444', transition: 'width 300ms ease' }} />}
-                  {highBarWidth > 0 && <div style={{ width: `${highBarWidth}%`, background: '#f97316', transition: 'width 300ms ease' }} />}
-                  {medBarWidth > 0 && <div style={{ width: `${medBarWidth}%`, background: '#f59e0b', transition: 'width 300ms ease' }} />}
+                  {critBarWidth > 0 && <div style={{ width: `${critBarWidth}%`, background: '#ef4444' }} />}
+                  {highBarWidth > 0 && <div style={{ width: `${highBarWidth}%`, background: '#f97316' }} />}
+                  {medBarWidth > 0 && <div style={{ width: `${medBarWidth}%`, background: '#f59e0b' }} />}
                 </>
               )}
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px', fontSize: '11px', color: '#94a3b8', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px', fontSize: '11px', color: '#b1c1c8', gap: '8px' }}>
               {cleanBarWidth > 0 ? (
                 <>
                   <span style={{ color: '#10b981', fontWeight: 600 }}>0 Critical Exposure</span>
-                  <span style={{ color: '#38bdf8' }}>{lowCount} Low • {infoCount} Info</span>
+                  <span style={{ color: '#82d8e4' }}>{lowCount} Low • {infoCount} Info</span>
                 </>
               ) : (
                 <>
-                  <span style={{ color: criticalCount > 0 ? '#ef4444' : '#64748b' }}>{criticalCount} Critical</span>
-                  <span style={{ color: highCount > 0 ? '#f97316' : '#64748b' }}>{highCount} High</span>
-                  <span style={{ color: mediumCount > 0 ? '#f59e0b' : '#64748b' }}>{mediumCount} Medium</span>
+                  <span style={{ color: criticalCount > 0 ? '#ef4444' : '#8599a3' }}>{criticalCount} Critical</span>
+                  <span style={{ color: highCount > 0 ? '#f97316' : '#8599a3' }}>{highCount} High</span>
+                  <span style={{ color: mediumCount > 0 ? '#f59e0b' : '#8599a3' }}>{mediumCount} Medium</span>
                 </>
               )}
             </div>
@@ -980,10 +980,10 @@ export default function DashboardPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: synthesizedPath.hasAttackPath ? '#00e5ff' : '#10b981', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: synthesizedPath.hasAttackPath ? '#82d8e4' : '#10b981', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
               {synthesizedPath.title}
             </span>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>
+            <span style={{ fontSize: '11px', color: '#8599a3' }}>
               {synthesizedPath.subtitle}
             </span>
           </div>
@@ -1008,12 +1008,12 @@ export default function DashboardPage() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
                   <span style={{ fontSize: '10px', color: node.color, fontWeight: 700 }}>{node.stepLabel}</span>
-                  <span style={{ fontSize: '10px', color: '#94a3b8' }}>{node.source}</span>
+                  <span style={{ fontSize: '10px', color: '#b1c1c8' }}>{node.source}</span>
                 </div>
                 <strong style={{ display: 'block', fontSize: '13px', color: '#f8fafc', marginBottom: '4px' }}>
                   {node.title}
                 </strong>
-                <small style={{ color: '#94a3b8', fontSize: '11px', display: 'block', lineHeight: 1.4 }}>
+                <small style={{ color: '#b1c1c8', fontSize: '11px', display: 'block', lineHeight: 1.4 }}>
                   {node.description}
                 </small>
               </div>
@@ -1034,7 +1034,7 @@ export default function DashboardPage() {
               cursor: 'pointer'
             }}
           >
-            <span style={{ color: '#94a3b8', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>Total Correlated</span>
+            <span style={{ color: '#b1c1c8', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>Total Correlated</span>
             <strong style={{ display: 'block', fontSize: '26px', fontWeight: 800, marginTop: '4px', fontVariantNumeric: 'tabular-nums' }}>{findings.length}</strong>
           </div>
 
@@ -1088,8 +1088,8 @@ export default function DashboardPage() {
               border: '1px solid rgba(255, 255, 255, 0.08)'
             }}
           >
-            <span style={{ color: '#00e5ff', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>MITRE Tactics</span>
-            <strong style={{ display: 'block', fontSize: '26px', fontWeight: 800, marginTop: '4px', color: '#00e5ff', fontVariantNumeric: 'tabular-nums' }}>{mitreTechniques}</strong>
+            <span style={{ color: '#82d8e4', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>MITRE Tactics</span>
+            <strong style={{ display: 'block', fontSize: '26px', fontWeight: 800, marginTop: '4px', color: '#82d8e4', fontVariantNumeric: 'tabular-nums' }}>{mitreTechniques}</strong>
           </div>
 
         </div>
@@ -1119,7 +1119,7 @@ export default function DashboardPage() {
                 width: '100%',
                 padding: '8px 12px',
                 borderRadius: '6px',
-                background: '#060b17',
+                background: '#0b1015',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 color: '#fff',
                 fontSize: '13px',
@@ -1131,7 +1131,7 @@ export default function DashboardPage() {
 
           {/* Severity Filters */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>SEVERITY:</span>
+            <span style={{ fontSize: '11px', color: '#8599a3', fontWeight: 600 }}>SEVERITY:</span>
             {['ALL', 'CRITICAL', 'HIGH', 'MEDIUM'].map((sev) => (
               <button
                 key={sev}
@@ -1142,8 +1142,8 @@ export default function DashboardPage() {
                   fontSize: '11px',
                   fontWeight: 600,
                   border: filterSeverity === sev ? '1px solid #00e5ff' : '1px solid rgba(255, 255, 255, 0.08)',
-                  background: filterSeverity === sev ? 'rgba(0, 229, 255, 0.15)' : '#060b17',
-                  color: filterSeverity === sev ? '#00e5ff' : '#94a3b8',
+                  background: filterSeverity === sev ? 'rgba(0, 229, 255, 0.15)' : '#0b1015',
+                  color: filterSeverity === sev ? '#82d8e4' : '#b1c1c8',
                   cursor: 'pointer'
                 }}
               >
@@ -1154,7 +1154,7 @@ export default function DashboardPage() {
 
           {/* Category Filters */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>TYPE:</span>
+            <span style={{ fontSize: '11px', color: '#8599a3', fontWeight: 600 }}>TYPE:</span>
             {[
               { label: 'All', val: 'ALL' },
               { label: 'Deps', val: 'DEPENDENCY' },
@@ -1172,7 +1172,7 @@ export default function DashboardPage() {
                   fontWeight: 600,
                   border: filterCategory === cat.val ? '1px solid rgba(255,255,255,0.3)' : '1px solid transparent',
                   background: filterCategory === cat.val ? '#1e293b' : 'transparent',
-                  color: filterCategory === cat.val ? '#fff' : '#64748b',
+                  color: filterCategory === cat.val ? '#fff' : '#8599a3',
                   cursor: 'pointer'
                 }}
               >
@@ -1214,7 +1214,7 @@ export default function DashboardPage() {
                     fontWeight: 800,
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase',
-                    color: '#fff',
+                    color: finding.severity === 'CRITICAL' ? '#fff' : '#0b1015',
                     background:
                       finding.severity === 'CRITICAL'
                         ? '#dc2626'
@@ -1240,7 +1240,7 @@ export default function DashboardPage() {
                         padding: '1px 6px',
                         borderRadius: '4px',
                         background: '#1e293b',
-                        color: '#94a3b8',
+                        color: '#b1c1c8',
                         fontWeight: 600
                       }}
                     >
@@ -1248,14 +1248,14 @@ export default function DashboardPage() {
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', color: '#64748b', fontSize: '12px' }}>
-                    <span style={{ fontFamily: 'monospace', color: '#94a3b8' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', color: '#8599a3', fontSize: '12px' }}>
+                    <span style={{ fontFamily: 'monospace', color: '#b1c1c8' }}>
                       {finding.file ? `${finding.file}${finding.line ? `:${finding.line}` : ''}` : 'Repository Target'}
                     </span>
                     {finding.package && (
                       <span>• pkg: <strong style={{ color: '#cbd5e1' }}>{finding.package}</strong> ({finding.installed_version} → {finding.fixed_version})</span>
                     )}
-                    <span>• Provider: <strong style={{ color: '#94a3b8' }}>{finding.source}</strong></span>
+                    <span>• Provider: <strong style={{ color: '#b1c1c8' }}>{finding.source}</strong></span>
                   </div>
                 </div>
               </div>
@@ -1275,7 +1275,7 @@ export default function DashboardPage() {
                       fontWeight: 600,
                       background: '#13233f',
                       border: '1px solid #1e3a6a',
-                      color: '#38bdf8',
+                      color: '#82d8e4',
                       cursor: 'pointer'
                     }}
                     title="Copy deterministic prompt for Cursor, Copilot, or Claude Code"
@@ -1299,7 +1299,7 @@ export default function DashboardPage() {
                   </span>
                 )}
 
-                <span style={{ color: '#00e5ff', fontSize: '13px', marginLeft: '4px' }}>Inspect →</span>
+                <span style={{ color: '#82d8e4', fontSize: '13px', marginLeft: '4px' }}>Inspect →</span>
               </div>
             </article>
           ))}
@@ -1359,10 +1359,10 @@ export default function DashboardPage() {
                   >
                     {selectedFinding.severity}
                   </span>
-                  <span style={{ color: '#64748b', fontSize: '12px', fontFamily: 'monospace' }}>
+                  <span style={{ color: '#8599a3', fontSize: '12px', fontFamily: 'monospace' }}>
                     {selectedFinding.id}
                   </span>
-                  <span style={{ fontSize: '12px', color: '#94a3b8' }}>• Engine: {selectedFinding.source}</span>
+                  <span style={{ fontSize: '12px', color: '#b1c1c8' }}>• Engine: {selectedFinding.source}</span>
                 </div>
                 <h2 id="inspector-modal-title" style={{ margin: 0, fontSize: '20px', fontWeight: 700 }}>
                   {selectedFinding.title}
@@ -1377,7 +1377,7 @@ export default function DashboardPage() {
                   height: '32px',
                   borderRadius: '6px',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
-                  background: '#0f172a',
+                  background: '#172129',
                   color: '#fff',
                   cursor: 'pointer',
                   display: 'grid',
@@ -1401,7 +1401,7 @@ export default function DashboardPage() {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#82d8e4', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     PROMPT FOR AI ASSISTANT (CURSOR / COPILOT / CLAUDE CODE)
                   </span>
                   <button
@@ -1437,7 +1437,7 @@ export default function DashboardPage() {
                     borderRadius: '6px',
                     fontSize: '12px',
                     fontWeight: 600,
-                    color: inspectorTab === tab ? '#00e5ff' : '#94a3b8',
+                    color: inspectorTab === tab ? '#82d8e4' : '#b1c1c8',
                     background: inspectorTab === tab ? '#0e1d38' : 'transparent',
                     border: 'none',
                     cursor: 'pointer'
@@ -1456,23 +1456,23 @@ export default function DashboardPage() {
                 </p>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
-                  <div style={{ padding: '12px', borderRadius: '8px', background: '#060b17', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <span style={{ display: 'block', fontSize: '10px', color: '#64748b', textTransform: 'uppercase' }}>Target Type</span>
+                  <div style={{ padding: '12px', borderRadius: '8px', background: '#0b1015', border: '1px solid rgba(255,255,255,0.06)' }}>
+                    <span style={{ display: 'block', fontSize: '10px', color: '#8599a3', textTransform: 'uppercase' }}>Target Type</span>
                     <strong style={{ fontSize: '14px' }}>{selectedFinding.finding_type}</strong>
                   </div>
-                  <div style={{ padding: '12px', borderRadius: '8px', background: '#060b17', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <span style={{ display: 'block', fontSize: '10px', color: '#64748b', textTransform: 'uppercase' }}>OWASP Top 10</span>
+                  <div style={{ padding: '12px', borderRadius: '8px', background: '#0b1015', border: '1px solid rgba(255,255,255,0.06)' }}>
+                    <span style={{ display: 'block', fontSize: '10px', color: '#8599a3', textTransform: 'uppercase' }}>OWASP Top 10</span>
                     <strong style={{ fontSize: '14px', color: '#fbbf24' }}>{selectedFinding.owasp_top10?.[0] || 'A06:2021'}</strong>
                   </div>
-                  <div style={{ padding: '12px', borderRadius: '8px', background: '#060b17', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <span style={{ display: 'block', fontSize: '10px', color: '#64748b', textTransform: 'uppercase' }}>Status</span>
+                  <div style={{ padding: '12px', borderRadius: '8px', background: '#0b1015', border: '1px solid rgba(255,255,255,0.06)' }}>
+                    <span style={{ display: 'block', fontSize: '10px', color: '#8599a3', textTransform: 'uppercase' }}>Status</span>
                     <strong style={{ fontSize: '14px', color: '#34d399' }}>{selectedFinding.status}</strong>
                   </div>
                 </div>
 
                 {selectedFinding.remediation && (
                   <div style={{ marginTop: '16px', padding: '14px', borderRadius: '8px', background: '#0a1a2f', border: '1px solid #173860' }}>
-                    <span style={{ display: 'block', color: '#38bdf8', fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '4px' }}>
+                    <span style={{ display: 'block', color: '#82d8e4', fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '4px' }}>
                       RECOMMENDED REMEDIATION
                     </span>
                     <strong style={{ color: '#fff', fontSize: '13px', lineHeight: 1.5, display: 'block' }}>
@@ -1486,7 +1486,7 @@ export default function DashboardPage() {
             {/* Tab: MITRE ATT&CK */}
             {inspectorTab === 'mitre' && (
               <div>
-                <p style={{ color: '#94a3b8', fontSize: '13px', marginBottom: '14px' }}>
+                <p style={{ color: '#b1c1c8', fontSize: '13px', marginBottom: '14px' }}>
                   Adversary tactics and techniques mapped for SOC alert triage:
                 </p>
                 {selectedFinding.mitre_attack?.map((m) => (
@@ -1504,14 +1504,14 @@ export default function DashboardPage() {
                       <strong style={{ color: '#60a5fa', fontSize: '14px' }}>
                         [{m.technique_id}] {m.technique_name}
                       </strong>
-                      <span style={{ fontSize: '11px', color: '#94a3b8' }}>{m.tactic}</span>
+                      <span style={{ fontSize: '11px', color: '#b1c1c8' }}>{m.tactic}</span>
                     </div>
                     {m.url && (
                       <a
                         href={m.url}
                         target="_blank"
                         rel="noreferrer"
-                        style={{ display: 'inline-block', marginTop: '6px', color: '#00e5ff', fontSize: '12px' }}
+                        style={{ display: 'inline-block', marginTop: '6px', color: '#82d8e4', fontSize: '12px' }}
                       >
                         Open in MITRE Matrix ↗
                       </a>
@@ -1525,7 +1525,7 @@ export default function DashboardPage() {
             {inspectorTab === 'evidence' && (
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <p style={{ color: '#94a3b8', fontSize: '13px', margin: 0 }}>
+                  <p style={{ color: '#b1c1c8', fontSize: '13px', margin: 0 }}>
                     Deterministic AST matches with secrets permanently masked:
                   </p>
                   <button
@@ -1535,7 +1535,7 @@ export default function DashboardPage() {
                     {copiedFormat === 'evidence' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <pre style={{ margin: 0, padding: '14px', borderRadius: '8px', background: '#060b17', border: '1px solid rgba(255,255,255,0.06)', color: '#38bdf8', fontFamily: 'monospace', fontSize: '12px', overflowX: 'auto', whiteSpace: 'pre-wrap' }}>
+                <pre style={{ margin: 0, padding: '14px', borderRadius: '8px', background: '#0b1015', border: '1px solid rgba(255,255,255,0.06)', color: '#82d8e4', fontFamily: 'monospace', fontSize: '12px', overflowX: 'auto', whiteSpace: 'pre-wrap' }}>
                   {JSON.stringify(selectedFinding.evidence || selectedFinding, null, 2)}
                 </pre>
               </div>
@@ -1544,30 +1544,30 @@ export default function DashboardPage() {
             {/* Tab: SIEM Export */}
             {inspectorTab === 'siem' && (
               <div>
-                <p style={{ color: '#94a3b8', fontSize: '13px', marginBottom: '14px' }}>
+                <p style={{ color: '#b1c1c8', fontSize: '13px', marginBottom: '14px' }}>
                   Standard event payloads for SIEM pipelines (Splunk, Elastic, Wazuh):
                 </p>
 
                 <div style={{ marginBottom: '14px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                    <span style={{ color: '#00e5ff', fontSize: '11px', fontWeight: 700 }}>CEF (SPLUNK / QRADAR)</span>
+                    <span style={{ color: '#82d8e4', fontSize: '11px', fontWeight: 700 }}>CEF (SPLUNK / QRADAR)</span>
                     <button onClick={() => copyToClipboard(generateCEF(selectedFinding), 'cef')} style={{ padding: '3px 8px', borderRadius: '4px', background: '#1e293b', color: '#fff', border: 'none', fontSize: '10px', cursor: 'pointer' }}>
                       {copiedFormat === 'cef' ? '✓ Copied' : 'Copy CEF'}
                     </button>
                   </div>
-                  <pre style={{ margin: 0, padding: '10px', borderRadius: '6px', background: '#060b17', color: '#38bdf8', fontFamily: 'monospace', fontSize: '11px', overflowX: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
+                  <pre style={{ margin: 0, padding: '10px', borderRadius: '6px', background: '#0b1015', color: '#82d8e4', fontFamily: 'monospace', fontSize: '11px', overflowX: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
                     {generateCEF(selectedFinding)}
                   </pre>
                 </div>
 
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                    <span style={{ color: '#00e5ff', fontSize: '11px', fontWeight: 700 }}>ECS JSON (ELASTICSEARCH / WAZUH)</span>
+                    <span style={{ color: '#82d8e4', fontSize: '11px', fontWeight: 700 }}>ECS JSON (ELASTICSEARCH / WAZUH)</span>
                     <button onClick={() => copyToClipboard(generateECS(selectedFinding), 'ecs')} style={{ padding: '3px 8px', borderRadius: '4px', background: '#1e293b', color: '#fff', border: 'none', fontSize: '10px', cursor: 'pointer' }}>
                       {copiedFormat === 'ecs' ? '✓ Copied' : 'Copy ECS'}
                     </button>
                   </div>
-                  <pre style={{ margin: 0, padding: '10px', borderRadius: '6px', background: '#060b17', color: '#38bdf8', fontFamily: 'monospace', fontSize: '11px', overflowX: 'auto', maxHeight: '140px' }}>
+                  <pre style={{ margin: 0, padding: '10px', borderRadius: '6px', background: '#0b1015', color: '#82d8e4', fontFamily: 'monospace', fontSize: '11px', overflowX: 'auto', maxHeight: '140px' }}>
                     {generateECS(selectedFinding)}
                   </pre>
                 </div>
@@ -1613,7 +1613,7 @@ export default function DashboardPage() {
               <button
                 onClick={() => setShowBatchSiemModal(false)}
                 aria-label="Close export dialog"
-                style={{ width: '28px', height: '28px', borderRadius: '6px', background: '#0f172a', color: '#fff', border: 'none', cursor: 'pointer' }}
+                style={{ width: '28px', height: '28px', borderRadius: '6px', background: '#172129', color: '#fff', border: 'none', cursor: 'pointer' }}
               >
                 ✕
               </button>
@@ -1628,8 +1628,8 @@ export default function DashboardPage() {
                   fontSize: '11px',
                   fontWeight: 600,
                   border: batchFormat === 'cef' ? '1px solid #00e5ff' : '1px solid rgba(255,255,255,0.08)',
-                  background: batchFormat === 'cef' ? '#0f2347' : '#060b17',
-                  color: batchFormat === 'cef' ? '#00e5ff' : '#94a3b8',
+                  background: batchFormat === 'cef' ? '#0f2347' : '#0b1015',
+                  color: batchFormat === 'cef' ? '#82d8e4' : '#b1c1c8',
                   cursor: 'pointer'
                 }}
               >
@@ -1643,8 +1643,8 @@ export default function DashboardPage() {
                   fontSize: '11px',
                   fontWeight: 600,
                   border: batchFormat === 'ecs' ? '1px solid #00e5ff' : '1px solid rgba(255,255,255,0.08)',
-                  background: batchFormat === 'ecs' ? '#0f2347' : '#060b17',
-                  color: batchFormat === 'ecs' ? '#00e5ff' : '#94a3b8',
+                  background: batchFormat === 'ecs' ? '#0f2347' : '#0b1015',
+                  color: batchFormat === 'ecs' ? '#82d8e4' : '#b1c1c8',
                   cursor: 'pointer'
                 }}
               >
@@ -1652,7 +1652,7 @@ export default function DashboardPage() {
               </button>
             </div>
 
-            <pre style={{ margin: 0, padding: '12px', borderRadius: '8px', background: '#060b17', color: '#38bdf8', fontFamily: 'monospace', fontSize: '11px', maxHeight: '220px', overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
+            <pre style={{ margin: 0, padding: '12px', borderRadius: '8px', background: '#0b1015', color: '#82d8e4', fontFamily: 'monospace', fontSize: '11px', maxHeight: '220px', overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
               {batchFormat === 'cef'
                 ? findings.map((f) => generateCEF(f)).join('\n')
                 : findings.map((f) => JSON.stringify(JSON.parse(generateECS(f)))).join('\n')}
@@ -1718,7 +1718,7 @@ export default function DashboardPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#16233f', display: 'grid', placeItems: 'center', color: '#fff' }}>
+                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#242f38', display: 'grid', placeItems: 'center', color: '#fff' }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                   </svg>
@@ -1730,24 +1730,24 @@ export default function DashboardPage() {
               <button
                 onClick={() => setShowGithubModal(false)}
                 aria-label="Close dialog"
-                style={{ width: '28px', height: '28px', borderRadius: '6px', background: '#0f172a', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer' }}
+                style={{ width: '28px', height: '28px', borderRadius: '6px', background: '#172129', color: '#b1c1c8', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer' }}
               >
                 ✕
               </button>
             </div>
 
-            <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.5, marginTop: 0, marginBottom: '16px' }}>
+            <p style={{ fontSize: '13px', color: '#b1c1c8', lineHeight: 1.5, marginTop: 0, marginBottom: '16px' }}>
               Connect your GitHub account or Personal Access Token (PAT) to analyze private repositories, raise API rate limits from 60 to 5,000 req/hr, and trigger branch AST audits.
             </p>
 
             <div style={{ padding: '12px 14px', borderRadius: '8px', background: 'rgba(0, 229, 255, 0.06)', border: '1px solid rgba(0, 229, 255, 0.2)', marginBottom: '18px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#00e5ff', fontSize: '12px', fontWeight: 700, marginBottom: '4px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#82d8e4', fontSize: '12px', fontWeight: 700, marginBottom: '4px' }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
                 <span>Local-First & Air-Gapped Privacy</span>
               </div>
-              <p style={{ margin: 0, fontSize: '11px', color: '#94a3b8', lineHeight: 1.4 }}>
+              <p style={{ margin: 0, fontSize: '11px', color: '#b1c1c8', lineHeight: 1.4 }}>
                 Tokens remain strictly in your browser session memory. Armelis never transmits your credentials to external third-party servers or cloud telemetry.
               </p>
             </div>
@@ -1775,8 +1775,8 @@ export default function DashboardPage() {
                   outline: 'none'
                 }}
               />
-              <span style={{ display: 'block', fontSize: '11px', color: '#64748b', marginTop: '6px' }}>
-                Required scope: <code style={{ color: '#38bdf8' }}>repo (read-only)</code> or public repository read permissions.
+              <span style={{ display: 'block', fontSize: '11px', color: '#8599a3', marginTop: '6px' }}>
+                Required scope: <code style={{ color: '#82d8e4' }}>repo (read-only)</code> or public repository read permissions.
               </span>
             </div>
 
@@ -1802,7 +1802,7 @@ export default function DashboardPage() {
                   Disconnect Token
                 </button>
               ) : (
-                <span style={{ fontSize: '11px', color: '#64748b' }}>
+                <span style={{ fontSize: '11px', color: '#8599a3' }}>
                   No token? Public repos work anonymously.
                 </span>
               )}
@@ -1814,7 +1814,7 @@ export default function DashboardPage() {
                   style={{
                     padding: '8px 16px',
                     borderRadius: '6px',
-                    background: '#0f172a',
+                    background: '#172129',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
                     color: '#cbd5e1',
                     fontSize: '12px',
@@ -1830,7 +1830,7 @@ export default function DashboardPage() {
                   style={{
                     padding: '8px 20px',
                     borderRadius: '6px',
-                    background: 'linear-gradient(135deg, #0070f3, #00e5ff)',
+                    background: '#82d8e4',
                     border: 'none',
                     color: '#040711',
                     fontSize: '12px',

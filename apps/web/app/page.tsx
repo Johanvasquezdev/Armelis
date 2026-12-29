@@ -90,7 +90,7 @@ const galleryCaptures = [
     title: 'Tactical Desktop Command HUD',
     subtitle: 'Interactive reachability topology visualizer',
     badge: 'DESKTOP APP • TAURI 2',
-    imageSrc: '/media/capture-desktop-hud.svg',
+    imageSrc: '/media/capture-desktop-real.png',
     specs: 'Rust 2.0 • <40MB RAM • Native Sandbox',
     desc: 'Real-time node graph linking Public Ingress ➔ Vulnerability Choke Point ➔ Crown Jewel Database with live severance simulation and perimeter gauges.',
     details: [
@@ -120,7 +120,7 @@ const galleryCaptures = [
     title: 'GitHub Live Repository Analyzer',
     subtitle: 'Dynamic 0-100 mathematical posture calculation',
     badge: 'WEB CONSOLE • NEXT.JS 16',
-    imageSrc: '/media/capture-github-analyzer.svg',
+    imageSrc: '/media/capture-console-real.png',
     specs: 'Turbopack • Local-First • No Cloud Tracking',
     desc: 'Analyze public or private GitHub repositories by URL. Computes dynamic posture score from actual findings and generates copy-paste remediation prompts for AI agents.',
     details: [
@@ -135,7 +135,7 @@ const galleryCaptures = [
     title: 'Enterprise SIEM & Telemetry Pipeline',
     subtitle: 'CEF, ECS, and RFC 5424 Syslog stream',
     badge: 'SOC INTEGRATION',
-    imageSrc: '/media/capture-siem-stream.svg',
+    imageSrc: '/media/capture-siem-real.png',
     specs: 'CEF • ECS • RFC 5424 • Wazuh & Splunk',
     desc: 'Emits standardized Common Event Format and Elastic Common Schema events directly into enterprise SOC SIEM pipelines without external telemetry leaks.',
     details: [
@@ -309,7 +309,7 @@ export default function HomePage() {
       
       {/* Site Header */}
       <header className="site-header shell">
-        <Link className="brand-lockup" href="/" aria-label="Home">
+        <Link className="brand-lockup" href="/" aria-label="ARME[LIS] Home">
           <BrandWordmark theme={theme} />
         </Link>
         <nav aria-label="Primary navigation">
@@ -776,7 +776,7 @@ export default function HomePage() {
             </div>
 
             {/* Mode Switcher: Videos vs Photos */}
-            <div className="showcase-mode-switcher" role="tablist" aria-label="Showcase view mode">
+            <div className="showcase-mode-switcher" role="group" aria-label="Showcase view mode">
               <button
                 type="button"
                 className={`showcase-mode-btn ${showcaseMode === 'video' ? 'active' : ''}`}
@@ -1295,7 +1295,7 @@ export default function HomePage() {
         </div>
 
         {/* Documentation Navigation Tabs */}
-        <div className="docs-tabs-nav" role="tablist" aria-label="Documentation Categories">
+        <div className="docs-tabs-nav" role="group" aria-label="Documentation Categories">
           <button
             type="button"
             className={`docs-tab-btn ${docsTab === 'cli' ? 'active' : ''}`}
@@ -1698,7 +1698,7 @@ jobs:
         </div>
 
         {/* Interactive Tab Switcher */}
-        <div className="install-tab-bar" role="tablist">
+        <div className="install-tab-bar" role="group" aria-label="Installation options">
           <button
             type="button"
             className={`install-tab-btn ${installTab === 'cli' ? 'active' : ''}`}
